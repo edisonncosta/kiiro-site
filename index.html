@@ -573,6 +573,10 @@
   .pf-sub{text-align:center;color:var(--muted);font-size:.92rem;margin-top:.5rem;line-height:1.5}
   .pf-novo{display:flex;justify-content:center;margin-top:.8rem}
   .pf-fund{display:flex;flex-direction:column;align-items:center;gap:.2rem;margin-top:.7rem}
+  .insta-l{display:flex;width:max-content;max-width:100%;align-items:center;gap:.25rem;color:var(--muted);font-size:.74rem;font-weight:500;text-decoration:none;margin:.05rem 0 .1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .insta-l svg{width:13px;height:13px;flex:none}
+  .pf-insta{display:flex;width:max-content;margin:.45rem auto 0;align-items:center;gap:.3rem;color:var(--muted);font-weight:500;font-size:.82rem;text-decoration:none}
+  .pf-insta svg{width:15px;height:15px}
   .pf-fund span{display:inline-flex;align-items:center;gap:.35rem;color:var(--ink);font-weight:800;font-size:.95rem}
   .pf-fund .coroa{width:1.3em;height:1.3em;stroke:#E0A800;filter:none}
   .pf-fund small{font-size:.74rem;color:var(--muted)}
@@ -1627,6 +1631,10 @@ function catsDe(p) { return catAtiva && p.categorias.includes(catAtiva) ? [catAt
 const EXP_CURTA = { "Menos de 1 ano": "Começando na área", "1 a 3 anos": "1–3 anos de experiência", "3 a 5 anos": "3–5 anos de experiência", "Mais de 5 anos": "+5 anos de experiência" };
 const notaTxt = n => Number(n).toFixed(1).replace(".", ",");
 
+// Instagram do profissional (opcional no cadastro): bolinha na foto dos cards e botão no perfil
+const icoInsta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+const instaUrl = p => p.instagram ? "https://www.instagram.com/" + encodeURIComponent(p.instagram) + "/" : "";
+const instaLinha = p => p.instagram ? `<a class="insta-l" href="${esc(instaUrl(p))}" target="_blank" rel="noopener" data-insta aria-label="Instagram de ${esc(p.nome)}">${icoInsta}@${esc(p.instagram)}</a>` : "";
 function card(p) {
   const temNota = p.avaliacoes >= 3;
   const nota = temNota ? `<span class="nota">${icoEstrela}${notaTxt(p.nota)} <span>(${p.avaliacoes})</span></span>` : `<span class="novo">Novo</span>`;
@@ -1644,6 +1652,7 @@ function card(p) {
     <div class="info">
       <div class="l1"><h3>${esc(p.nome)}</h3>${nota}</div>
       <p class="srv">${esc(catsDe(p).join(" · "))}</p>
+      ${instaLinha(p)}
       ${vemDe(p, $("cidade").value) || `<p class="cid">📍 ${esc(cidTxt(p))}</p>`}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${p.descricao ? `<p class="desc">${esc(p.descricao)}</p>` : ""}
@@ -1691,6 +1700,7 @@ function cardGrande(p) {
       <button class="fav ${favs.has(String(p.id)) ? "on" : ""}" type="button" data-fav="${esc(p.id)}" aria-label="Salvar ${esc(p.nome)}" aria-pressed="${favs.has(String(p.id))}">${icoCoracao}</button>
     </div>
     <h3>${esc(p.nome)}</h3>
+    ${instaLinha(p)}
     ${linhaNotaCidade(p, $("cidade").value)}
   </article>`;
 }
@@ -1709,6 +1719,7 @@ function cardMini(p) {
       <button class="fav ${favs.has(String(p.id)) ? "on" : ""}" type="button" data-fav="${esc(p.id)}" aria-label="Salvar ${esc(p.nome)}" aria-pressed="${favs.has(String(p.id))}">${icoCoracao}</button>
     </div>
     <h3>${esc(p.nome)}</h3>
+    ${instaLinha(p)}
     ${linhaNotaCidade(p, "")}
   </article>`;
 }
@@ -1937,11 +1948,13 @@ document.addEventListener("scroll", e => {
 
 /* ===== Cliques na lista ===== */
 $("lista").addEventListener("click", e => {
+  if (e.target.closest("[data-insta-pf]")) contar("instagram", "perfil");
   const pc = e.target.closest("a.patro:not(.livre)");
   if (pc) contar("patro_clique", pc.dataset.nome);
   const f = e.target.closest("[data-fav]");
   if (f) { e.stopPropagation(); return alternarFav(f.dataset.fav); }
   if (e.target.closest("[data-chamar]")) return; // o botão Chamar abre a janela, não o perfil
+  if (e.target.closest("[data-insta]")) { contar("instagram", "card"); return; } // vai pro Instagram, não abre o perfil
   const it = e.target.closest("[data-perfil]");
   if (it) abrirPerfil(it.dataset.perfil);
 });
@@ -2021,6 +2034,7 @@ async function abrirPerfil(id) {
     <div class="pf-folha">
       <h1>${esc(p.nome)}</h1>
       <p class="pf-sub">${esc(catsDe(p).join(" · "))}<br>${esc(exp)}</p>
+      ${p.instagram ? `<a class="pf-insta" href="${esc(instaUrl(p))}" target="_blank" rel="noopener" data-insta-pf>${icoInsta}@${esc(p.instagram)}</a>` : ""}
       ${temNota
         ? `<div class="pf-premio"><div><b>${notaTxt(p.nota)}</b><span class="est">${"★".repeat(Math.round(p.nota))}</span></div><span class="sep"></span><div class="ouro">${p.nota >= 4.7 && p.avaliacoes >= 5 ? "🏅 Destaque<br>Kiiro" : "👍 Bem<br>avaliado"}</div><span class="sep"></span><div><b>${p.avaliacoes}</b><span>avaliações</span></div></div>`
         : `<div class="pf-novo"><span class="novo">✨ Novo na Kiiro</span></div>`}

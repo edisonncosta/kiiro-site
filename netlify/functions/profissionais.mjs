@@ -149,8 +149,8 @@ export default async (req, context) => {
     }
 
     if (admin) return json(200, lista.map((p) => ({ ...p, oculto: ocultosSet.has(p.whatsapp) })), { "Cache-Control": "no-store" });
-    // instagram e collab ficam só para o painel
-    return json(200, lista.filter((p) => !ocultosSet.has(p.whatsapp) && p.categoria).map(({ instagram, collab, foraDaLista, ...p }) => p), { "Cache-Control": "public, max-age=60" });
+    // collab fica só para o painel; o Instagram aparece no perfil (desde 29/11/2026)
+    return json(200, lista.filter((p) => !ocultosSet.has(p.whatsapp) && p.categoria).map(({ collab, foraDaLista, ...p }) => p), { "Cache-Control": "public, max-age=60" });
   } catch (e) {
     return json(500, { erro: "Falha ao ler cadastros: " + String(e && e.message || e).slice(0, 120) });
   }
