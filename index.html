@@ -2184,7 +2184,7 @@ const ESTILO_99 = [
   { featureType: "administrative.land_parcel", stylers: [{ visibility: "off" }] },
 ];
 function adaptadorGoogle(box) {
-  const map = new google.maps.Map(box, { disableDefaultUI: true, gestureHandling: "cooperative", clickableIcons: false, keyboardShortcuts: false, styles: ESTILO_99, center: { lat: -29.85, lng: -50.15 }, zoom: 9 });
+  const map = new google.maps.Map(box, { disableDefaultUI: true, gestureHandling: "greedy", clickableIcons: false, keyboardShortcuts: false, styles: ESTILO_99, center: { lat: -29.85, lng: -50.15 }, zoom: 9 });
   // marcador com HTML (os pingos e pinos da Kiiro), desenhado por cima do mapa
   class Html extends google.maps.OverlayView {
     constructor(ll, html, ancora, aoTocar, z) { super(); this.ll = new google.maps.LatLng(ll[0], ll[1]); this.html = html; this.ancora = ancora; this.aoTocar = aoTocar; this.z = z; }
