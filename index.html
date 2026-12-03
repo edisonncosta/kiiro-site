@@ -71,14 +71,16 @@
   .hero .busca{position:relative;z-index:6;margin:-34px .55rem 0;max-width:none;padding:.65rem .55rem .65rem 1.2rem;border-radius:22px;box-shadow:0 8px 24px rgba(60,45,0,.16)}
   .hero .busca-txt input{font-size:1rem;font-weight:700}
   .hero .busca .lupa{display:none}
-  .pino-cid{position:relative;display:grid;place-items:center;min-width:34px;height:34px;padding:0 .45rem;border-radius:999px;background:var(--sun);color:var(--ink);font:800 .9rem Poppins,sans-serif;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.25);white-space:nowrap}
-  .pino-cid::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff;border-bottom:0}
-  .pino-cid.on{background:var(--ink);color:var(--sun)}
+  /* pino igual ao do logo da Kiiro: gota amarela com borda branca e o número dentro */
+  .pino-cid{position:relative;width:36px;height:36px;box-sizing:border-box;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sun);border:3px solid #fff;box-shadow:-2px 3px 8px rgba(0,0,0,.28);display:grid;place-items:center}
+  .pino-cid b{transform:rotate(45deg);color:var(--ink);font:800 .88rem Poppins,sans-serif;line-height:1}
+  .pino-cid.on{background:var(--ink)}
+  .pino-cid.on b{color:var(--sun)}
   /* patrocinador no mapa, no estilo do Waze */
   /* patrocinador no mapa, como no Waze: quadradinho branco com o logo, pontinha embaixo e o nome ao lado */
   .pino-patro{display:flex;align-items:flex-start;gap:6px;cursor:pointer;width:max-content}
-  .pp-tile{position:relative;flex:none;width:46px;height:46px;background:var(--pp-cor,#fff);border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center}
-  .pp-tile::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--pp-cor,#fff);filter:drop-shadow(0 2px 1px rgba(0,0,0,.18))}
+  .pp-tile{position:relative;flex:none;width:46px;height:46px;background:var(--pp-cor,#fff);border-radius:11px;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.3);display:grid;place-items:center}
+  .pp-tile::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff;filter:drop-shadow(0 2px 1px rgba(0,0,0,.18))}
   .pp-tile span{width:38px;height:38px;border-radius:7px;background:transparent center/contain no-repeat}
   /* vários patrocinadores juntos: lado a lado, nome curto embaixo de cada um */
   .pino-patro.junto{width:46px}
@@ -2272,7 +2274,7 @@ function atualizarMapaHome() {
   Object.entries(conta).forEach(([c, n]) => {
     const xy = (window.KIIRO_COORD || {})[c]; if (!xy) return;
     const on = c === escolhida;
-    mh.pinos.push(mh.mapa.pino(xy, `<div class="pino-cid${on ? " on" : ""}" title="${esc(c)} · ${n} ${n > 1 ? "profissionais" : "profissional"}">${n}</div>`, [17, 41],
+    mh.pinos.push(mh.mapa.pino(xy, `<div class="pino-cid${on ? " on" : ""}" title="${esc(c)} · ${n} ${n > 1 ? "profissionais" : "profissional"}"><b>${n}</b></div>`, [18, 44],
       () => { usarCidade(on ? "" : c); if (!on) setTimeout(() => $("lista").scrollIntoView({ behavior: "smooth", block: "start" }), 120); }, on ? 6 : 5));
   });
   // patrocinadores com lugar no mapa (como no Waze): campo "local: [lat, lon]" ou a cidade do anúncio
@@ -2285,11 +2287,12 @@ function atualizarMapaHome() {
     const img = pt.logo || pt.banner;
     mh.pinos.push(mh.mapa.pino(xy, `<div class="pino-patro${junto ? " junto" : ""}" title="${esc(pt.nome)}"><div class="pp-tile" data-cor-de="${esc(img)}"><span style="background-image:url('${esc(img)}')"></span></div><div class="pp-nome"><b>${esc(pt.nome)}</b><small>Patrocinado</small></div></div>`, [23 - (dx || 0), 53], () => cartaoPatro(pt, img), 8));
   });
-  // na primeira vez, enquadra os pingos (e você), deixando livre o espaço do "Ver profissionais em" e da busca
-  if (!mh.enquadrado) {
-    const pts = Object.keys(conta).map(c => (window.KIIRO_COORD || {})[c]).filter(Boolean);
-    if (mh.euPos) pts.push(mh.euPos);
-    if (pts.length) { mh.mapa.enquadrar(pts); mh.enquadrado = true; }
+  // abre perto: "Todo o Litoral" enquadra só o Litoral Norte (Cidreira a Torres); escolhendo uma cidade, aproxima nela
+  if (mh.vista !== (escolhida || "*")) {
+    mh.vista = escolhida || "*";
+    const xyC = escolhida && (window.KIIRO_COORD || {})[escolhida];
+    if (xyC) mh.mapa.centralizar(xyC, 13);
+    else mh.mapa.centralizar([-29.86, -50.12], 10); // Osório, Tramandaí, Imbé e Capão no centro
   }
 }
 function cartaoPatro(pt, img) {
