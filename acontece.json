@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-30",
+  "atualizado": "2026-12-03",
   "eventos": [
     {
       "nome": "Exposição do Kennel Clube",
@@ -31,6 +31,21 @@
         "https://corridasderuars.com.br/eventos/"
       ],
       "sid": "summer48kcapaodacanoa20261205"
+    },
+    {
+      "nome": "Festival COMPCD Beach",
+      "cidade": "Imbé",
+      "local": "Ginásio de Esportes Floreal Sala, Rua Sobradinho, 149, Centro",
+      "dia": "2026-12-05",
+      "hora": "8h às 20h",
+      "marcas": [
+        "Grátis",
+        "Esporte",
+        "Comunidade"
+      ],
+      "desc": "Um dia inteiro de esporte, cultura e inclusão para pessoas com deficiência e toda a comunidade.",
+      "fonte": "https://www.correiodoimbe.com.br/noticia/festival-compcd-beach-tera-um-dia-inteiro-de-atracoes-esporte-cultura-e-inclusao-em-imbe",
+      "sid": "festivalcompcdbeachimbe20261205"
     },
     {
       "nome": "Show Nacional com Frei Gilson",
@@ -82,6 +97,19 @@
       "fonte": "https://torres.rs.gov.br/2026/11/27/natal-premiado-torres-lancamento-da-campanha-no-comercio-acontece-dia-6-de-dezembro-na-praca-xv/",
       "imagem": "https://torres.rs.gov.br/wp-content/uploads/2026/11/CAPA-NP.jpg",
       "sid": "lancamentodonatalpremiadotorrestorres20261206"
+    },
+    {
+      "nome": "7º Mountain Bike Sesc Osório",
+      "cidade": "Osório",
+      "local": "Morro da Borússia (largada em frente à Igreja São Sebastião)",
+      "dia": "2026-12-06",
+      "hora": "7h",
+      "marcas": [
+        "Esporte"
+      ],
+      "desc": "Prova de mountain bike pelas estradas e trilhas do Morro da Borússia.",
+      "fonte": "https://www.jornaldocomercio.com/jornal-cidades/2026/11/1271786-ultimos-dias-de-inscricao-para-o-7-mountain-bike-sesc-osorio.html",
+      "sid": "7omountainbikesescosorioosorio20261206"
     },
     {
       "nome": "2º Desafio Volta da Lagoa",
@@ -157,6 +185,22 @@
       "sid": "bonsventosrunosorio20261213"
     },
     {
+      "nome": "Aniversário de 169 anos de Osório com César Oliveira e Rogério Melo",
+      "cidade": "Osório",
+      "local": "Largo dos Estudantes Sônia Chemale, Centro",
+      "dia": "2026-12-16",
+      "hora": "20h",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "A cidade comemora a emancipação com declamação e show de música gaúcha no centro.",
+      "fonte": "https://jornalrotadomar.com.br/news/2026/12/02/municipio-de-osorio-vai-festejar-169-anos-de-emancipacao-com-atracoes-culturais-no-proximo-dia-16/",
+      "imagem": "https://jornalrotadomar.com.br/news/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-14.35.36.jpeg",
+      "sid": "aniversariode169anosdeosoriocomcesaroliveiraerogeriomeloosorio20261216"
+    },
+    {
       "nome": "1ª Corrida pelo Autismo",
       "cidade": "Arroio do Sal",
       "local": "",
@@ -184,7 +228,10 @@
       ],
       "desc": "Espetáculo natalino de circo e teatro ao ar livre promovido pela prefeitura.",
       "fonte": "https://www.jornaldocomercio.com/jornal-cidades/2026/11/1271731-arroio-do-sal-confirma-data-para-espetaculo-de-natal.html",
-      "sid": "umsonhodenatalcaravanadailusaoarroiodosal20261223"
+      "sid": "umsonhodenatalcaravanadailusaoarroiodosal20261223",
+      "fontes": [
+        "https://www.correiodoimbe.com.br/noticia/espetaculo-um-sonho-de-natal-abrira-programacao-de-fim-de-ano-em-arroio-do-sal"
+      ]
     },
     {
       "nome": "Corrida e Caminhada da Virada Atlântida Sul",
@@ -385,6 +432,25 @@
       "desc": "Corrida rústica de verão em Tramandaí.",
       "fonte": "https://corridasderuars.com.br/evento/8a-rustica-tricolor/",
       "sid": "8arusticatricolortramandai20270124"
+    },
+    {
+      "nome": "Planeta Atlântida 2027",
+      "cidade": "Xangri-Lá",
+      "local": "Sede campestre da SABA, Av. Interbalneários, 413, Atlântida",
+      "dia": "2027-01-29",
+      "ate": "2027-01-30",
+      "hora": "",
+      "marcas": [
+        "Música",
+        "Festa"
+      ],
+      "desc": "O maior festival de música do verão gaúcho volta a Atlântida com dois dias de shows.",
+      "fonte": "https://doity.com.br/blog/?p=6749",
+      "fontes": [
+        "https://prensamercosur.org/2026/11/19/atracoes-do-planeta-atlantida-2027-confira-os-artistas-confirmados/",
+        "https://sopacultural.com/planeta-atlantida-anuncia-datas-para-edicao-de-2027/"
+      ],
+      "sid": "planetaatlantida2027xangrila20270129"
     }
   ]
 }
