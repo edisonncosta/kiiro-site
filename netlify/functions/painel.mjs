@@ -1359,6 +1359,12 @@ export default async (req, context) => {
           <div class="acoes">
             ${!av ? `<a class="b zap" href="https://wa.me/${esc(ch.clienteWhatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Pedir avaliação</a>` : ""}
             <a class="b" href="https://wa.me/${esc(ch.clienteWhatsapp)}" target="_blank" rel="noopener">${tel(esc(ch.clienteWhatsapp))}</a>
+            ${(() => { // lembrete de segurança para o profissional (o mesmo do aviso no celular)
+              let pw = String(ch.profissionalWhatsapp || "").replace(/\D/g, ""); if (pw.length === 10 || pw.length === 11) pw = "55" + pw;
+              if (pw.length < 12) return "";
+              const t = `Oi, ${profPrimeiro}! Aqui é da Kiiro 💛 ${primeiro} te chamou pela Kiiro${ch.cidade ? ` (${ch.cidade})` : ""}.\n\nSó um lembrete de segurança: a Kiiro só faz a ponte entre vocês. Não temos responsabilidade sobre quem chama, e a Kiiro não cobra nada de ninguém, nem de ti nem do cliente.\n\nSe alguém pedir pagamento, código, senha ou dados pessoais em nome da Kiiro, não passa. Combina tudo direto com o cliente e, na dúvida, confirma antes de ir ao local ou de passar informações.\n\nBom trabalho! 🙏`;
+              return `<a class="b" href="https://wa.me/${esc(pw)}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">🛡️ Lembrete ao profissional</a>`;
+            })()}
           </div>
         </article>`;
       }).join("") || '<p class="vazio">Nada por aqui ainda.</p>');
