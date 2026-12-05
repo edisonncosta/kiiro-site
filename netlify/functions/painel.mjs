@@ -497,7 +497,7 @@ export default async (req, context) => {
 
   const hoje = diaSP(Date.now());
   const diasAtras = (n) => diaSP(Date.now() - n * 864e5);
-  const periodo = { d1: hoje, d7: diasAtras(6), d30: diasAtras(29) }; // primeiro dia de cada período
+  const periodo = { d1: hoje, d7: diasAtras(6), d30: diasAtras(29), tudo: "0000-00-00" }; // primeiro dia de cada período ("tudo" = desde o início)
   const noPeriodo = (dia, desde) => dia >= desde && dia <= hoje;
 
   let html = "";
@@ -505,12 +505,12 @@ export default async (req, context) => {
   if (aba === "resumo") {
     // métricas do site (store "metricas": "AAAA-MM-DD#n")
     const met = getStore("metricas");
-    const chavesMet = (await met.list()).blobs.map((b) => b.key).filter((k) => k.slice(0, 10) >= periodo.d30);
+    const chavesMet = (await met.list()).blobs.map((b) => b.key); // todos os dias, para a coluna "Tudo"
     const dias = await Promise.all(chavesMet.map(async (k) => ({ dia: k.slice(0, 10), m: (await met.get(k, { type: "json" })) || { n: {} } })));
     const soma = (t, desde) => dias.filter((d) => noPeriodo(d.dia, desde)).reduce((s, d) => s + (d.m.n[t] || 0), 0);
     const top = (grupo) => {
       const c = {};
-      dias.forEach((d) => Object.entries(d.m[grupo] || {}).forEach(([k, v]) => (c[k] = (c[k] || 0) + v)));
+      dias.filter((d) => noPeriodo(d.dia, periodo.d30)).forEach((d) => Object.entries(d.m[grupo] || {}).forEach(([k, v]) => (c[k] = (c[k] || 0) + v)));
       return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10);
     };
     const chDias = todasChaves.map((k) => { const d = dataDaChave(k); return d ? { dia: diaSP(d), av: avKeys.has(k) } : null; }).filter(Boolean);
@@ -538,7 +538,7 @@ export default async (req, context) => {
       ["Usaram a localização", (d) => soma("local_usar", d)],
       ["Aceitaram ver a cidade sugerida", (d) => soma("local_sim", d)],
     ];
-    const tabela = `<table><thead><tr><th></th><th>Hoje</th><th>7 dias</th><th>30 dias</th></tr></thead><tbody>${linhas.map(([n, f]) => `<tr><td>${n}</td><td>${num(f(periodo.d1))}</td><td>${num(f(periodo.d7))}</td><td>${num(f(periodo.d30))}</td></tr>`).join("")}</tbody></table>`;
+    const tabela = `<table><thead><tr><th></th><th>Hoje</th><th>7 dias</th><th>30 dias</th><th>Tudo</th></tr></thead><tbody>${linhas.map(([n, f]) => `<tr><td>${n}</td><td>${num(f(periodo.d1))}</td><td>${num(f(periodo.d7))}</td><td>${num(f(periodo.d30))}</td><td>${num(f(periodo.tudo))}</td></tr>`).join("")}</tbody></table>`;
 
     const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
     const barra = (rot, v, max, extra = "") => `<div class="fn"><div class="fn-t"><span>${rot}</span><b>${num(v)}${extra}</b></div><i><b style="width:${max ? Math.max(2, (v / max) * 100) : 0}%"></b></i></div>`;
