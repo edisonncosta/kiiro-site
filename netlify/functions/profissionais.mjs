@@ -41,11 +41,14 @@ export default async (req, context) => {
     // WhatsApp de cada cadastro (inclusive os antigos), para ligar avaliações à pessoa e não ao cadastro
     const whatsDoId = {};
     const idsDoWhats = {};
+    const primeiroDoWhats = {};
     for (const e of envios) {
       let w = soDigitos((e.data || {})[CAMPOS.whatsapp]);
       w = comPais(w);
       whatsDoId[e.id] = w;
       (idsDoWhats[w] ||= []).push(e.id);
+      // o PRIMEIRO cadastro de cada WhatsApp: refazer o cadastro não tira a posição de Fundador
+      if (e.created_at && (!primeiroDoWhats[w] || e.created_at < primeiroDoWhats[w])) primeiroDoWhats[w] = e.created_at;
     }
 
     // notas: soma e quantidade por WhatsApp do profissional (só serviços feitos)
@@ -114,7 +117,7 @@ export default async (req, context) => {
           mei: curto(d.mei),
           instagram: /(gmail|hotmail|outlook|yahoo|icloud|live|bol|uol|terra)\.?com(\.br)?$|.@./i.test(String(d.instagram || "")) ? "" : curto(String(d.instagram || "").replace(/[^A-Za-z0-9._]/g, ""), 30), // e-mail no lugar do @ não vale
           collab: curto(d.collab) === "Sim",
-          desde: s.created_at || "",
+          desde: primeiroDoWhats[whats] || s.created_at || "",
           nota: n ? Math.round((n.soma / n.qtd) * 10) / 10 : 0,
           avaliacoes: n ? n.qtd : 0,
         };
@@ -130,13 +133,15 @@ export default async (req, context) => {
       if (ed) {
         for (const k of ["nome", "cidade", "cidadeBase", "raio", "descricao", "experiencia", "dedicacao", "urgencia", "dias", "orcamento", "mei"]) if (typeof ed[k] === "string" && ed[k]) p[k] = ed[k];
         if (Array.isArray(ed.categorias) && ed.categorias.length) { p.categorias = ed.categorias.slice(0, 3); p.categoria = p.categorias[0]; }
+        if (typeof ed.instagram === "string") p.instagram = ed.instagram; // o próprio profissional pode trocar ou apagar
         p.editado = true;
       }
       const t = trocas[p.whatsapp];
       if (!t) continue;
       if (t.foto) p.foto = urlFoto(t.foto);
-      if (t.trabalhos && t.trabalhos.length) p.trabalhos = t.trabalhos.map(urlFoto);
-      p.fotoTrocada = !!t.foto; p.trabalhosTrocados = !!(t.trabalhos && t.trabalhos.length);
+      if (t.semTrabalhos) p.trabalhos = []; // o profissional tirou todas as fotos de trabalhos
+      else if (t.trabalhos && t.trabalhos.length) p.trabalhos = t.trabalhos.map(urlFoto);
+      p.fotoTrocada = !!t.foto; p.trabalhosTrocados = !!(t.semTrabalhos || (t.trabalhos && t.trabalhos.length));
     }
 
     // só os serviços da lista oficial (servicos.js) aparecem no site: "aluguel de casa" e outros que entraram pelo antigo "Outro serviço" ficam de fora.

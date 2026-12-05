@@ -178,6 +178,10 @@
     <div class="campo">
       <label for="whatsapp"><span class="n">7</span>Seu WhatsApp</label>
       <input class="input" type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999">
+      <div class="ja-tem" id="ja-tem" hidden style="margin-top:.6rem;background:#FFF6D6;border:1.5px solid #F0D36B;border-radius:14px;padding:.8rem .9rem;font-size:.88rem">
+        <b>Esse WhatsApp já tem cadastro na Kiiro.</b> Para mudar seus dados sem perder sua posição de Fundador, entre na sua conta e toque em <b>Editar meu perfil</b>.
+        <a href="conta.html" style="display:inline-block;margin-top:.5rem;font-weight:700;color:#1A1A1A">Entrar na minha conta →</a>
+      </div>
       <label for="instagram" style="margin-top:1.1rem;display:block;font-weight:600">Seu Instagram <span class="opc" style="font-weight:400">(opcional · aparece no seu perfil)</span></label>
       <div class="insta-campo"><span>@</span><input class="input" type="text" id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="seuperfil"></div>
       <p class="insta-aviso" id="insta-aviso" hidden>Isso parece um e-mail. Aqui vai o seu @ do Instagram (ex.: maria.diarista). Se não tiver Instagram, deixe em branco.</p>
@@ -422,6 +426,21 @@ function checarInsta() { const v = $("instagram").value, mail = pareceEmail(v); 
 $("instagram").addEventListener("input", checarInsta);
 $("instagram").addEventListener("blur", () => { if (!checarInsta()) $("instagram").value = limparInsta($("instagram").value); });
 
+// avisa quando o WhatsApp já tem cadastro (refazer o cadastro trocava a posição de Fundador; agora edita pela conta)
+let jaTemCadastro = false, listaWhats = null;
+const chaveW = n => { let d = String(n || "").replace(/\D/g, ""); if (d.length >= 12 && d.startsWith("55")) d = d.slice(2); return d.length >= 10 ? d.slice(0, 2) + d.slice(-8) : ""; };
+async function checarJaTem() {
+  const k = chaveW($("whatsapp").value);
+  if (!k) { jaTemCadastro = false; $("ja-tem").hidden = true; return; }
+  try {
+    if (!listaWhats) listaWhats = new Set((await (await fetch("/.netlify/functions/profissionais")).json()).map(p => chaveW(p.whatsapp)));
+    jaTemCadastro = listaWhats.has(k);
+  } catch { jaTemCadastro = false; }
+  $("ja-tem").hidden = !jaTemCadastro;
+}
+$("whatsapp").addEventListener("blur", checarJaTem);
+$("whatsapp").addEventListener("input", () => { if ($("whatsapp").value.replace(/\D/g, "").length >= 10) checarJaTem(); else $("ja-tem").hidden = true; });
+
 $("form").addEventListener("submit", e => {
   // só serviços da lista oficial
   const oficiais = new Set(window.KIIRO_SERVICOS.flatMap(g => g.itens));
@@ -441,12 +460,14 @@ $("form").addEventListener("submit", e => {
   else if (!marcado("orcamento")) msg = "Diga se faz orçamento grátis.";
   else if (!marcado("mei")) msg = "Diga se tem CNPJ ou MEI.";
   else if (whats.length < 10 || whats.length > 11) msg = "Confira o WhatsApp com DDD.";
+  else if (jaTemCadastro) msg = "Esse WhatsApp já tem cadastro. Entre na sua conta para editar seu perfil.";
   else if ($("descricao").value.trim().length < MIN_DESC) msg = `Conte um pouco mais sobre o seu trabalho (pelo menos ${MIN_DESC} letras).`;
   else if (checarInsta()) msg = "No campo Instagram vai o seu @, não o e-mail. Se não tiver Instagram, deixe em branco.";
   $("erro").textContent = msg;
   if (msg) {
     e.preventDefault();
     if (msg.startsWith("Conte")) { $("descricao").focus(); $("descricao").scrollIntoView({ block: "center" }); }
+    if (msg.startsWith("Esse WhatsApp")) { $("ja-tem").hidden = false; $("whatsapp").scrollIntoView({ block: "center" }); }
     if (msg.startsWith("No campo Instagram")) { $("instagram").focus(); $("instagram").scrollIntoView({ block: "center" }); }
     return;
   }

@@ -29,6 +29,17 @@
   .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(120,90,0,.15)}
   .campo{display:grid;gap:.3rem;margin-top:.75rem}
   .campo label{font-size:.78rem;font-weight:600;color:#5E574A}
+  .ep-foto{display:flex;align-items:center;gap:.8rem}
+  .ep-foto img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#eee}
+  .ep-trab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .ep-trab .t{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eee}
+  .ep-trab .t img{width:100%;height:100%;object-fit:cover}
+  .ep-trab .t button{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;cursor:pointer}
+  .ep-trab .add{aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-size:1.6rem;color:#9a8f6a;cursor:pointer}
+  .ep-servs{display:flex;flex-wrap:wrap;gap:.35rem;max-height:220px;overflow:auto;padding:.2rem 0}
+  .ep-servs label{display:inline-flex;align-items:center;gap:.3rem;border:1.5px solid var(--line);border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer;background:#fff}
+  .ep-servs input{display:none}
+  .ep-servs label:has(input:checked){background:var(--sun,#FFC800);border-color:var(--sun,#FFC800);font-weight:700}
   .in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .85rem;font:500 .95rem Poppins,sans-serif;color:var(--ink);background:#fff}
   .in:focus{outline:none;border-color:#F2C200;box-shadow:0 0 0 3px var(--sun-soft)}
   .dois{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
@@ -123,6 +134,7 @@
   .toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   [hidden]{display:none!important}
 </style>
+<script src="servicos.js"></script>
 </head>
 <body>
 <header class="topo-c">
@@ -254,6 +266,22 @@
       <div id="pro-dados" hidden style="display:grid;gap:.9rem">
         <div class="cx">
           <div class="pro-top" id="pro-top"></div>
+          <!-- editar o perfil pela conta: não precisa refazer o cadastro (e não perde a posição de Fundador) -->
+          <button class="bt leve mini" type="button" id="bt-ed-pro" style="margin-top:.6rem">✏️ Editar meu perfil</button>
+          <form id="f-ed-pro" hidden style="display:grid;gap:.7rem;margin-top:.8rem">
+            <div class="campo"><label for="ep-nome">Nome no perfil</label><input class="in" id="ep-nome" maxlength="60"></div>
+            <div class="campo"><label>Serviços <small style="font-weight:400">(até 3)</small></label><div id="ep-servs" class="ep-servs"></div></div>
+            <div class="campo"><label for="ep-cidade">Cidades que atende</label><input class="in" id="ep-cidade" maxlength="400" placeholder="Tramandaí, Imbé, Osório"></div>
+            <div class="campo"><label for="ep-desc">Sobre o seu trabalho</label><textarea class="in" id="ep-desc" rows="4" maxlength="400"></textarea></div>
+            <div class="campo"><label for="ep-insta">Instagram <small style="font-weight:400">(opcional · aparece no perfil)</small></label><input class="in" id="ep-insta" maxlength="31" placeholder="@seuinstagram"></div>
+            <div class="campo"><label>Foto do perfil</label>
+              <div class="ep-foto"><img id="ep-foto-img" alt=""><label class="bt leve mini" style="width:auto;cursor:pointer">Trocar foto<input type="file" accept="image/*" id="ep-foto-in" hidden></label></div>
+              <small class="sub" style="display:block;margin-top:.3rem">O perfil precisa ter uma foto: dá para trocar, não para tirar.</small></div>
+            <div class="campo"><label>Fotos de trabalhos <small style="font-weight:400">(até 3)</small></label>
+              <div class="ep-trab" id="ep-trab"></div>
+              <button class="bt leve mini" type="button" id="ep-trab-salvar" hidden style="margin-top:.5rem">Salvar fotos de trabalhos</button></div>
+            <button class="bt sun" type="submit">Salvar alterações</button>
+          </form>
           <div class="per" id="per"><button type="button" data-d="7">7 dias</button><button type="button" class="on" data-d="30">30 dias</button><button type="button" data-d="90">90 dias</button></div>
           <div class="tiles q4">
             <div class="tile"><b id="m-ver">0</b><span>viram seu perfil</span></div>
@@ -443,6 +471,62 @@ $("l-cliente").addEventListener("click", async (e) => {
 });
 
 const somaPeriodo = (dias, t, n) => { const desde = diaSP(Date.now() - (n - 1) * 864e5); return Object.entries(dias).filter(([d]) => d >= desde).reduce((s, [, o]) => s + (o[t] || 0), 0); };
+// ---- editar o próprio perfil
+$("bt-ed-pro").onclick = () => {
+  const f = $("f-ed-pro"), p = dados.pro; f.hidden = !f.hidden; if (f.hidden || !p) return;
+  $("ep-nome").value = p.nome || ""; $("ep-cidade").value = p.cidade || ""; $("ep-desc").value = p.descricao || ""; $("ep-insta").value = p.instagram ? "@" + p.instagram : "";
+  const marc = new Set(p.categorias || [p.categoria]);
+  $("ep-foto-img").src = p.foto || ""; trabEd = (p.trabalhos || []).map(url => ({ url })); pintarTrab(); $("ep-trab-salvar").hidden = true;
+  $("ep-servs").innerHTML = (window.KIIRO_SERVICOS || []).flatMap(g => g.itens).map(n => `<label><input type="checkbox" value="${esc(n)}"${marc.has(n) ? " checked" : ""}>${esc(n)}</label>`).join("");
+};
+// fotos: reduz no celular antes de enviar (máx. 1280 px, JPEG)
+function reduzir(arq) {
+  return new Promise((ok, erro) => {
+    const im = new Image(), u = URL.createObjectURL(arq);
+    im.onload = () => { const r = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82)); };
+    im.onerror = () => erro(new Error("Não deu para abrir essa foto."));
+    im.src = u;
+  });
+}
+let trabEd = [];
+function pintarTrab() {
+  $("ep-trab").innerHTML = trabEd.map((t, i) => `<div class="t"><img src="${esc(t.foto || t.url)}" alt="Foto de trabalho ${i + 1}"><button type="button" data-tira="${i}" aria-label="Tirar foto">✕</button></div>`).join("")
+    + (trabEd.length < 3 ? `<label class="add" aria-label="Adicionar foto">+<input type="file" accept="image/*" id="ep-trab-in" hidden></label>` : "");
+}
+$("ep-trab").addEventListener("click", e => { const b = e.target.closest("[data-tira]"); if (!b) return; trabEd.splice(+b.dataset.tira, 1); pintarTrab(); $("ep-trab-salvar").hidden = false; });
+$("ep-trab").addEventListener("change", async e => {
+  if (e.target.id !== "ep-trab-in" || !e.target.files[0]) return;
+  try { trabEd.push({ foto: await reduzir(e.target.files[0]) }); pintarTrab(); $("ep-trab-salvar").hidden = false; } catch (err) { toast(err.message); }
+});
+$("ep-trab-salvar").onclick = async () => {
+  try {
+    const r = await api("trabalhos_pro", { itens: trabEd.map(t => t.foto ? { foto: t.foto } : { url: t.url }) });
+    dados.pro.trabalhos = r.trabalhos || []; trabEd = dados.pro.trabalhos.map(url => ({ url })); pintarTrab();
+    $("ep-trab-salvar").hidden = true; toast("Fotos de trabalhos salvas!");
+  } catch (err) { toast(err.message); }
+};
+$("ep-foto-in").addEventListener("change", async e => {
+  if (!e.target.files[0]) return;
+  try { const f = await reduzir(e.target.files[0]); const r = await api("foto_pro", { foto: f }); dados.pro.foto = r.foto || f; $("ep-foto-img").src = dados.pro.foto; pintarPro(); toast("Foto do perfil trocada!"); }
+  catch (err) { toast(err.message); }
+  e.target.value = "";
+});
+$("ep-servs").addEventListener("change", e => {
+  const marc = [...$("ep-servs").querySelectorAll("input:checked")];
+  if (marc.length > 3) { e.target.checked = false; toast("Escolha até 3 serviços."); }
+});
+$("f-ed-pro").onsubmit = async e => {
+  e.preventDefault();
+  const corpo = { nome: $("ep-nome").value, cidade: $("ep-cidade").value, descricao: $("ep-desc").value, instagram: $("ep-insta").value,
+    categorias: [...$("ep-servs").querySelectorAll("input:checked")].map(i => i.value) };
+  try {
+    await api("editar_pro", corpo);
+    Object.assign(dados.pro, { nome: corpo.nome.trim(), cidade: corpo.cidade.trim(), descricao: corpo.descricao.trim(), categorias: corpo.categorias, categoria: corpo.categorias[0], instagram: corpo.instagram.replace(/^@/, "") });
+    $("f-ed-pro").hidden = true; pintarPro(); toast("Perfil atualizado! Em até 1 minuto aparece no site.");
+  } catch (err) { toast(err.message); }
+};
 function pintarPro() {
   const p = dados.pro;
   $("pro-ligar").hidden = true; $("pro-dados").hidden = !p; $("bt-desligar").hidden = true;
@@ -628,6 +712,9 @@ $("f-trocar").addEventListener("submit", async (e) => {
 function demoApi(acao, corpo) {
   const conta = { id: "demo123456", login: "5551999990000", tipoLogin: "tel", tel: "5551999990000", nome: corpo.nome || "Ana", sobrenome: corpo.sobrenome || "Souza", foto: "", criado: new Date().toISOString() };
   if (acao === "criar" || acao === "entrar") return Promise.resolve({ token: "demo", conta: sessao && sessao.conta || conta });
+  if (acao === "editar_pro") return Promise.resolve({ ok: true });
+  if (acao === "foto_pro") return Promise.resolve({ ok: true, foto: corpo.foto });
+  if (acao === "trabalhos_pro") return Promise.resolve({ ok: true, trabalhos: corpo.itens.map(i => i.foto || i.url) });
   if (acao === "dados") {
     const h = (n, hr = 10) => new Date(Date.now() - n * 864e5 - hr * 36e5).toISOString();
     const dias = {}; for (let i = 0; i < 90; i++) { const v = Math.max(0, Math.round(4 + 3 * Math.sin(i / 3) + (i < 20 ? 3 : 0) - i / 25 + ((i * 7) % 4))); dias[diaSP(Date.now() - i * 864e5)] = { v, c: Math.round(v * 0.35) }; }

@@ -134,6 +134,69 @@ export default async (req) => {
     return json(200, { conta: publica(conta) });
   }
 
+  // o profissional edita o próprio perfil pela conta (sem refazer o cadastro e sem perder a posição de Fundador)
+  if (acao === "editar_pro") {
+    if (!conta.whats || (await donoDoWhats(conta.whats)) !== conta.login) return json(403, { erro: "Conta sem profissional ligado." });
+    const txt = (v, max = 60) => String(v || "").replace(/\s+/g, " ").trim().slice(0, max);
+    let oficiais = null;
+    try {
+      const t = await (await fetch(`${origem}/servicos.js`, { signal: AbortSignal.timeout(4000) })).text();
+      oficiais = new Set([...t.matchAll(/itens:\s*\[([\s\S]*?)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])));
+    } catch {}
+    const categorias = [...new Set((Array.isArray(d.categorias) ? d.categorias : []).map((x) => txt(x, 50)).filter((x) => x && (!oficiais || oficiais.has(x))))].slice(0, 3);
+    const ed = {
+      nome: txt(d.nome, 60),
+      categorias,
+      cidade: txt(d.cidade, 400),
+      descricao: String(d.descricao || "").trim().slice(0, 400),
+      instagram: String(d.instagram || "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30),
+      em: new Date().toISOString(), por: "profissional",
+    };
+    if (ed.nome.length < 2 || !ed.categorias.length || !ed.cidade) return json(400, { erro: "Preencha nome, pelo menos um serviço da lista e a cidade." });
+    const admin = getStore("admin");
+    const edicoes = (await admin.get("editsPro", { type: "json" })) || {};
+    edicoes[conta.whats] = { ...(edicoes[conta.whats] || {}), ...ed };
+    await admin.setJSON("editsPro", edicoes);
+    return json(200, { ok: true });
+  }
+
+  // fotos do perfil pela conta: troca a foto principal (nunca fica sem) e monta até 3 fotos de trabalhos
+  if (acao === "foto_pro" || acao === "trabalhos_pro") {
+    if (!conta.whats || (await donoDoWhats(conta.whats)) !== conta.login) return json(403, { erro: "Conta sem profissional ligado." });
+    const fotos = getStore("fotos"), admin = getStore("admin");
+    const trocas = (await admin.get("fotosPro", { type: "json" })) || {};
+    const t = (trocas[conta.whats] ||= {});
+    const deDataUrl = (u) => {
+      const m = typeof u === "string" ? u.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null;
+      const b = m ? Buffer.from(m[1], "base64") : null;
+      return b && b.length && b.length <= 2 * 1024 * 1024 ? b : null;
+    };
+    const guardar = async (buf) => { const id = randomUUID(); await fotos.set(id, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length)); return id; };
+    if (acao === "foto_pro") {
+      const b = deDataUrl(d.foto); if (!b) return json(400, { erro: "Foto inválida ou muito grande." });
+      const id = await guardar(b);
+      if (t.foto) await fotos.delete(t.foto).catch(() => {});
+      t.foto = id;
+    } else {
+      const itens = (Array.isArray(d.itens) ? d.itens : []).slice(0, 3), novos = [];
+      for (const it of itens) {
+        const b = deDataUrl(it && it.foto);
+        if (b) { novos.push(await guardar(b)); continue; }
+        const url = String((it && it.url) || "");
+        const ja = url.match(/^\/\.netlify\/functions\/foto\?id=([\w-]{8,60})$/);
+        if (ja && (t.trabalhos || []).includes(ja[1])) { novos.push(ja[1]); continue; }
+        if (/^\/\.netlify\/functions\/foto-pro\?id=[\w-]+&c=trabalho[123]$/.test(url)) { // foto do cadastro: guarda uma cópia
+          try { const r = await fetch(origem + url, { signal: AbortSignal.timeout(6000) }); if (r.ok) novos.push(await guardar(Buffer.from(await r.arrayBuffer()))); } catch {}
+        }
+      }
+      for (const old of t.trabalhos || []) if (!novos.includes(old)) await fotos.delete(old).catch(() => {});
+      t.trabalhos = novos;
+      if (novos.length) delete t.semTrabalhos; else t.semTrabalhos = true;
+    }
+    await admin.setJSON("fotosPro", trocas);
+    return json(200, { ok: true, foto: t.foto ? `/.netlify/functions/foto?id=${t.foto}` : undefined, trabalhos: (t.trabalhos || []).map((id) => `/.netlify/functions/foto?id=${id}`) });
+  }
+
   if (acao === "vincular") {
     const w = comPais(d.whats);
     const r = await tentarLigar(conta, w, origem, true);

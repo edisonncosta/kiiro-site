@@ -447,13 +447,14 @@ export default async (req, context) => {
         if (acao === "trabalhos") {
           const ids = [];
           for (const arq of f.getAll("arquivo").slice(0, 3)) { const id = await salvar(arq); if (id) ids.push(id); }
-          if (ids.length) { for (const old of t.trabalhos || []) await fotos.delete(old); t.trabalhos = ids; aviso = `${ids.length} foto${ids.length > 1 ? "s" : ""} de trabalhos no perfil.`; }
+          if (ids.length) { for (const old of t.trabalhos || []) await fotos.delete(old); t.trabalhos = ids; delete t.semTrabalhos; aviso = `${ids.length} foto${ids.length > 1 ? "s" : ""} de trabalhos no perfil.`; }
           else aviso = "Escolha até 3 fotos.";
         }
         if (acao === "foto_original" && t.foto) { await fotos.delete(t.foto); delete t.foto; aviso = "Voltou a foto do cadastro."; }
+        if (acao === "trabalhos_original") delete t.semTrabalhos;
         if (acao === "trabalhos_original" && t.trabalhos) { for (const old of t.trabalhos) await fotos.delete(old); delete t.trabalhos; aviso = "Voltaram as fotos de trabalhos do cadastro."; }
       } catch { aviso = "A foto é grande demais. Tente outra."; }
-      if (!t.foto && !(t.trabalhos && t.trabalhos.length)) delete trocas[w];
+      if (!t.foto && !(t.trabalhos && t.trabalhos.length) && !t.semTrabalhos) delete trocas[w];
       await admin.setJSON("fotosPro", trocas);
       if (f.get("js")) return new Response(JSON.stringify({ aviso }), { headers: { "Content-Type": "application/json" } });
     }
