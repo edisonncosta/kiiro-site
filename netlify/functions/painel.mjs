@@ -534,6 +534,12 @@ export default async (req, context) => {
     let pros = [];
     try { pros = await (await fetch(`${base}/.netlify/functions/profissionais?admin=${encodeURIComponent(KEY)}`)).json(); } catch {}
     if (!Array.isArray(pros)) pros = [];
+    // início da Kiiro = o primeiro cadastro de profissional; fica guardado para o topo do painel
+    try {
+      const primeiro = pros.map((p) => p.desde).filter(Boolean).sort()[0];
+      const guardado = await getStore("admin").get("inicio-kiiro");
+      if (primeiro && (!guardado || primeiro < guardado)) await getStore("admin").set("inicio-kiiro", primeiro);
+    } catch {}
     const cadastrosEm = (desde) => pros.filter((p) => p.desde && noPeriodo(diaSP(p.desde), desde)).length;
 
     const linhas = [
@@ -1455,6 +1461,15 @@ export default async (req, context) => {
   }
 
   const abaLink = (v, t) => `<a class="aba ${aba === v ? "on" : ""}" href="${q({ aba: v })}">${t}</a>`;
+  // "Kiiro no ar há N dias" no topo
+  let idadeKiiro = "";
+  try {
+    const ini = await getStore("admin").get("inicio-kiiro");
+    if (ini) {
+      const d0 = diaSP(ini), dias = Math.floor((Date.parse(diaSP(new Date().toISOString())) - Date.parse(d0)) / 864e5) + 1;
+      idadeKiiro = `<p class="idade">🎂 Kiiro no ar há <b>${dias} ${dias === 1 ? "dia" : "dias"}</b> · desde ${d0.split("-").reverse().join("/")}</p>`;
+    }
+  } catch {}
   const pagina = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFAEA"><title>Kiiro · Painel</title>
@@ -1551,9 +1566,11 @@ details.editar[open] summary{background:#1A1A1A;color:#FFC800}
 .ed-cids label,.ed-dias label,.ed-chips label{font-size:13px;font-weight:500;color:#1A1A1A;background:#fff;border:1px solid #EFE6C8;border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:4px}
 .fotos-acoes label.b{cursor:pointer}
 .mini-trab{display:flex;gap:4px;margin:2px 0 6px}.mini-trab img{width:40px;height:40px;object-fit:cover;border-radius:8px}
+.idade{margin:-6px 0 8px;font-size:13px;color:#8A6A00}
 </style></head><body>
 <header><div class="in">
   <h1><i></i>Painel da Kiiro</h1>
+  ${idadeKiiro}
   <nav class="abas">${abaLink("resumo", "Resumo")}${abaLink("graficos", "Gráficos")}${abaLink("profissionais", "Profissionais")}${abaLink("anuncios", "Anúncios")}${abaLink("pagamentos", "Pagamentos")}${abaLink("acontece", "Acontece")}${abaLink("pedidos", "Pedidos")}${abaLink("indicacoes", "Avaliações por link")}${abaLink("chamadas", "Chamadas")}${abaLink("disparos", "Disparos")}${abaLink("contas", "Contas")}${abaLink("avisos", "Avisos")}${abaLink("lembretes", "Lembretes")}</nav>
 </div></header>
 <main>${html}</main>
