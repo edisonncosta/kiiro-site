@@ -805,17 +805,20 @@
   .mp-fund{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
   .mp-fund .selo-ft{position:static;flex:none;padding:0 .2rem 0 0 !important;white-space:nowrap;overflow:visible;max-width:none;color:var(--sun);text-shadow:none;font-size:.85rem}
   .mp-fund p{font-size:.78rem;color:#CFC8B3;line-height:1.35}.mp-fund b{color:#fff}
+  .mp-conv{margin:.2rem 0 .8rem;font-size:.9rem;color:#E8E4D8;line-height:1.4}
   .mp-bts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
   .mp-bts>*{display:grid;place-items:center;height:44px;border:0;border-radius:12px;font:700 .9rem Poppins,sans-serif;text-decoration:none;cursor:pointer}
   .mp-b1{background:var(--sun);color:var(--ink)}
   .mp-b2{background:rgba(255,255,255,.12);color:#fff}
   @keyframes mp-pisca{50%{opacity:.25}}
   /* meta flutuante */
-  .meta-pilula{position:fixed;z-index:27;right:1.6rem;bottom:calc(84px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 3.2rem));overflow:hidden;transition:width .45s cubic-bezier(.3,1,.4,1),padding .45s,transform .55s cubic-bezier(.3,1.35,.5,1),opacity .35s;display:flex;align-items:center;gap:.7rem;height:58px;padding:0 .9rem 0 .4rem;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 .9rem Poppins,sans-serif;box-shadow:0 8px 26px rgba(60,45,0,.22),0 0 0 1px rgba(0,0,0,.04);cursor:pointer;text-align:left}
+  .meta-pilula{position:fixed;z-index:27;right:1.6rem;bottom:calc(84px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 3.2rem));overflow:hidden;transition:width .45s cubic-bezier(.3,1,.4,1),padding .45s,right .45s cubic-bezier(.3,1,.4,1),border-radius .45s,transform .55s cubic-bezier(.3,1.35,.5,1),opacity .35s;display:flex;align-items:center;gap:.7rem;height:58px;padding:0 .9rem 0 .4rem;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 .9rem Poppins,sans-serif;box-shadow:0 8px 26px rgba(60,45,0,.22),0 0 0 1px rgba(0,0,0,.04);cursor:pointer;text-align:left}
   .meta-pilula[hidden]{display:none}
   .meta-pilula{transform:translateY(170%);opacity:0}
   .meta-pilula.dentro{transform:none;opacity:1}
-  .meta-pilula.recolhida{width:58px;padding:0 4px}
+  /* recolhida, a bolinha "gruda" na parede direita do celular, como o selo do 99 */
+  .meta-pilula.recolhida{right:0;width:66px;padding:0 0 0 6px;border-radius:33px 0 0 33px}
+  .meta-pilula.dentro.recolhida.rolando{opacity:.4;transform:translateX(60%)}
   .meta-pilula.recolhida .mpl-txt,.meta-pilula.recolhida .mpl-seta{opacity:0}
   .mpl-txt,.mpl-seta{transition:opacity .25s}
   .mpl-selo{position:relative;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-content:center;justify-items:center;line-height:1;background:conic-gradient(var(--ink) var(--p,0%),#F1E3A8 0);}
@@ -3103,7 +3106,7 @@ function iniciarLocal() {
 }
 
 /* ===== Meta de profissionais (ideia do Thiago): contagem rumo aos 100, depois 250, 500… ===== */
-const METAS_PRO = [100, 250, 500, 1000];
+const METAS_PRO = [100]; // depois dos 100 Fundadores não tem mais meta na tela
 function mostrarMeta() {
   const box = $("meta-pro"); if (!box) return;
   const n = profissionais.length, meta = METAS_PRO.find(m => m > n) || n;
@@ -3111,7 +3114,16 @@ function mostrarMeta() {
   const vagasFund = Math.max(0, FUNDADORES_MAX - n);
   const novos = profissionais.slice().sort((a, b) => String(b.desde || "").localeCompare(String(a.desde || ""))).slice(0, 6);
   const dig = String(n).padStart(String(meta).length, "0").split("");
-  box.innerHTML = `
+  // meta dos 100 batida (05/12/2026): só 100 Fundadores; o placar vira agradecimento + convite (sem prometer selo)
+  if (n >= FUNDADORES_MAX) {
+    box.innerHTML = `
+    <div class="mp-top"><span class="mp-vivo">META BATIDA</span><span class="mp-tit"><b>${FUNDADORES_MAX} Fundadores</b> na Kiiro</span></div>
+    <div class="mp-placar" aria-label="${FUNDADORES_MAX} Fundadores">${String(FUNDADORES_MAX).split("").map(d => `<span class="mp-d"><i data-d="${d}">${[0,1,2,3,4,5,6,7,8,9].map(k => `<b>${k}</b>`).join("")}</i></span>`).join("")}</div>
+    <div class="mp-fund"><span class="selo-ft fund"><svg class="coroa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"/><path d="M5 21h14"/></svg>Fundador</span><p>Obrigado aos <b>${FUNDADORES_MAX} primeiros</b> profissionais que acreditaram na Kiiro! O selo de Fundador ficou com eles.</p></div>
+    ${novos.length ? `<div class="mp-novos"><span>Entrou</span><div class="mp-roda">${novos.map(p => `<b>+1 ${esc(p.nome.split(" ")[0])} <small>${esc(catsDe(p)[0] || "")} · ${esc(baseDe(p) || "")}</small></b>`).join("")}</div></div>` : ""}
+    <p class="mp-conv">Trabalha com serviço? Ainda dá tempo de entrar: taxa 0% e o cliente te chama direto no WhatsApp.</p>
+    <div class="mp-bts"><a href="cadastro.html" class="mp-b1">Quero me cadastrar</a><button type="button" class="mp-b2" data-convidar>Convidar alguém</button></div>`;
+  } else box.innerHTML = `
     <div class="mp-top"><span class="mp-vivo">AO VIVO</span><span class="mp-tit">Meta da Kiiro · <b>${meta}</b> profissionais</span></div>
     <div class="mp-placar" aria-label="${n} profissionais cadastrados">${dig.map(d => `<span class="mp-d"><i data-d="${d}">${[0,1,2,3,4,5,6,7,8,9].map(k => `<b>${k}</b>`).join("")}</i></span>`).join("")}</div>
     <div class="mp-barra" style="--p:${pct}%"><i></i><em>${pct}%</em></div>
@@ -3138,7 +3150,12 @@ function ligarMetaFlutuante() {
   $("mpl-anel").style.setProperty("--p", pct + "%");
   const novos = profissionais.slice().sort((a, b) => String(b.desde || "").localeCompare(String(a.desde || ""))).slice(0, 3);
   const vagas = Math.max(0, FUNDADORES_MAX - n);
-  const frases = [`<b>Rumo aos ${meta}!</b> Faltam ${meta - n} profissionais`,
+  const batida = n >= FUNDADORES_MAX;
+  if (batida) { $("mpl-n").textContent = FUNDADORES_MAX; $("mpl-m").innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/></svg>'; $("mpl-anel").style.setProperty("--p", "100%"); pil.setAttribute("aria-label", "A Kiiro tem " + FUNDADORES_MAX + " Fundadores"); }
+  const frases = batida
+    ? [`<b>${FUNDADORES_MAX} Fundadores!</b> Obrigado 💛`, `<b>Cadastre-se</b> também · taxa 0%`,
+       ...novos.map(p => `<b>+1 ${esc(p.nome.split(" ")[0])}</b> entrou · ${esc(catsDe(p)[0] || "")}`)]
+    : [`<b>Rumo aos ${meta}!</b> Faltam ${meta - n} profissionais`,
     ...novos.map(p => `<b>+1 ${esc(p.nome.split(" ")[0])}</b> entrou · ${esc(catsDe(p)[0] || "")}`),
     ...(vagas ? [`<b>${vagas} vagas</b> pro selo de Fundador`] : [])];
   const tx = $("mpl-txt"); let k = 0;
@@ -3148,7 +3165,8 @@ function ligarMetaFlutuante() {
   let jaViu = false; try { jaViu = sessionStorage.getItem("kiiro-meta-subiu") === "1"; sessionStorage.setItem("kiiro-meta-subiu", "1"); } catch {}
   clearTimeout(ligarMetaFlutuante.t1); clearTimeout(ligarMetaFlutuante.t2);
   pil.classList.remove("dentro");
-  if (jaViu) { ligarMetaFlutuante.t1 = setTimeout(() => { pil.classList.add("dentro"); recolherMetaDepois(3500); }, 600); }
+  // depois da meta batida, o placar não sobe mais sozinho: fica só a pílula, que recolhe na bolinha
+  if (jaViu || batida) { ligarMetaFlutuante.t1 = setTimeout(() => { pil.classList.add("dentro"); recolherMetaDepois(3500); }, 600); }
   else {
     ligarMetaFlutuante.t1 = setTimeout(() => { if (!document.body.classList.contains("em-perfil")) abrirMeta(true); }, 1200);
     
@@ -3201,7 +3219,13 @@ function recolherMetaDepois(ms) {
   const pil = $("meta-pilula"); pil.classList.remove("recolhida");
   clearTimeout(recolherMetaDepois.t); recolherMetaDepois.t = setTimeout(() => pil.classList.add("recolhida"), ms);
 }
-addEventListener("scroll", () => { if (scrollY > 400) $("meta-pilula")?.classList.add("recolhida"); }, { passive: true });
+addEventListener("scroll", () => {
+  const pil = $("meta-pilula"); if (!pil) return;
+  if (scrollY > 400) pil.classList.add("recolhida");
+  // como no 99: enquanto a página rola, a bolinha fica transparente e escorrega pro canto; parou, ela volta
+  pil.classList.add("rolando");
+  clearTimeout(pil._rolT); pil._rolT = setTimeout(() => pil.classList.remove("rolando"), 450);
+}, { passive: true });
 function fecharMeta() {
   $("meta-folha").classList.remove("aberta");
   setTimeout(() => { $("meta-folha").hidden = true; $("meta-pro").classList.remove("vivo"); }, 300);
@@ -3218,7 +3242,9 @@ document.addEventListener("click", async e => {
   if (!e.target.closest("[data-convidar]")) return;
   const n = profissionais.length, meta = METAS_PRO.find(m => m > n) || n;
   const url = "https://chamakiiro.com.br/cadastro";
-  const txt = `A Kiiro tá rumo aos ${meta} profissionais do Litoral Norte! Já são ${n}. Se tu trabalha com serviço, entra lá: é grátis, o cliente te chama direto no teu WhatsApp e os ${FUNDADORES_MAX} primeiros ganham o selo de Fundador 💛`;
+  const txt = n >= FUNDADORES_MAX
+    ? `A Kiiro já tem mais de ${FUNDADORES_MAX} profissionais do Litoral Norte! Se tu trabalha com serviço, entra lá também: taxa 0% e o cliente te chama direto no teu WhatsApp 💛`
+    : `A Kiiro tá rumo aos ${meta} profissionais do Litoral Norte! Já são ${n}. Se tu trabalha com serviço, entra lá: taxa 0%, o cliente te chama direto no teu WhatsApp e os ${FUNDADORES_MAX} primeiros ganham o selo de Fundador 💛`;
   contar("convidar", "meta");
   if (navigator.share) { try { await navigator.share({ title: "Kiiro", text: txt, url }); return; } catch (er) { if (er && er.name === "AbortError") return; } }
   window.open("https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url), "_blank", "noopener");
