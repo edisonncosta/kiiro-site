@@ -69,6 +69,23 @@ export default async (req) => {
     ],
   });
 
+  // segundo aviso para o Edison: tocando, abre o WhatsApp do PROFISSIONAL com o lembrete de segurança pronto
+  let proWhats = chamada.profissionalWhatsapp;
+  if (proWhats.length === 10 || proWhats.length === 11) proWhats = "55" + proWhats;
+  if (proWhats.length >= 12) {
+    const textoPro = `Oi, ${prof1}! Aqui é da Kiiro 💛 ${cliente1} acabou de te chamar pela Kiiro${chamada.cidade ? ` (${chamada.cidade})` : ""}.\n\n` +
+      `Só um lembrete de segurança: a Kiiro só faz a ponte entre vocês. Não temos responsabilidade sobre quem chama, e a Kiiro não cobra nada de ninguém, nem de ti nem do cliente.\n\n` +
+      `Se alguém pedir pagamento, código, senha ou dados pessoais em nome da Kiiro, não passa. Combina tudo direto com o cliente e, na dúvida, confirma antes de ir ao local ou de passar informações.\n\nBom trabalho! 🙏`;
+    const zapPro = `https://wa.me/${proWhats}?text=${encodeURIComponent(textoPro)}`;
+    await avisar({
+      title: `Avisar ${chamada.profissionalNome} (profissional)`,
+      message: `${chamada.profissionalNome} foi chamado por ${cliente1}. Toque para mandar o lembrete de segurança pra ele.`,
+      tags: ["shield"],
+      click: zapPro,
+      actions: [{ action: "view", label: "Mandar lembrete", url: zapPro, clear: true }],
+    });
+  }
+
   // aviso no celular do profissional (se ele ativou os avisos)
   try {
     await enviarPara({ tipo: "pro", whats: chamada.profissionalWhatsapp }, {
