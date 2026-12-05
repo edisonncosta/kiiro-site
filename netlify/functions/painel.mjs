@@ -45,6 +45,19 @@ export default async (req, context) => {
   if (req.method === "POST") {
     const f = formPost || new FormData();
     const acao = f.get("acao");
+    // lembrete de segurança ao profissional (aba Chamadas): marca como avisado e abre o WhatsApp dele com o texto pronto
+    if (acao === "ch_lembrete" || acao === "ch_lembrete_desfazer") {
+      const admin = getStore("admin");
+      const feitos = (await admin.get("lembretes-seguranca", { type: "json" })) || {};
+      const k = String(f.get("k") || "").slice(0, 80);
+      if (k) {
+        if (acao === "ch_lembrete") feitos[k] = new Date().toISOString(); else delete feitos[k];
+        await admin.setJSON("lembretes-seguranca", feitos);
+      }
+      const w = String(f.get("w") || "").replace(/\D/g, "");
+      if (acao === "ch_lembrete" && w) return Response.redirect(`https://wa.me/${w}?text=${encodeURIComponent(String(f.get("texto") || ""))}`, 303);
+      return Response.redirect(`${base}/painel${q({ aba: "chamadas", ver: String(f.get("ver") || "todas") })}`, 303);
+    }
     // ----- pagamentos (faturas dos anúncios)
     if (String(acao || "").startsWith("pg_")) {
       const id = String(f.get("id") || "").replace(/[^\w-]/g, "");
@@ -1327,6 +1340,8 @@ export default async (req, context) => {
   }
 
   if (aba === "chamadas") {
+    const lembretesFeitos = (await getStore("admin").get("lembretes-seguranca", { type: "json" })) || {};
+    const hid = (n, v) => `<input type="hidden" name="${n}" value="${esc(v)}">`;
     const chaves = todasChaves.slice(0, 300);
     const itens = (await Promise.all(chaves.map(async (k) => {
       const ch = await chamadas.get(k, { type: "json" });
@@ -1363,7 +1378,9 @@ export default async (req, context) => {
               let pw = String(ch.profissionalWhatsapp || "").replace(/\D/g, ""); if (pw.length === 10 || pw.length === 11) pw = "55" + pw;
               if (pw.length < 12) return "";
               const t = `Oi, ${profPrimeiro}! Aqui é da Kiiro 💛 ${primeiro} te chamou pela Kiiro${ch.cidade ? ` (${ch.cidade})` : ""}.\n\nSó um lembrete de segurança: a Kiiro só faz a ponte entre vocês. Não temos responsabilidade sobre quem chama, e a Kiiro não cobra nada de ninguém, nem de ti nem do cliente.\n\nSe alguém pedir pagamento, código, senha ou dados pessoais em nome da Kiiro, não passa. Combina tudo direto com o cliente e, na dúvida, confirma antes de ir ao local ou de passar informações.\n\nBom trabalho! 🙏`;
-              return `<a class="b" href="https://wa.me/${esc(pw)}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">🛡️ Lembrete ao profissional</a>`;
+              // depois de tocar, o botão some e fica só a marca "avisado" (com opção de desfazer)
+              if (lembretesFeitos[k]) return `<form method="post" style="display:inline">${hid("chave", KEY)}${hid("acao", "ch_lembrete_desfazer")}${hid("k", k)}${hid("ver", filtro)}<span class="st bom">🛡️ Profissional avisado ${fmt(lembretesFeitos[k]).slice(0, 5)}</span> <button class="b" style="font-size:.75rem;padding:.2rem .5rem">desfazer</button></form>`;
+              return `<form method="post" target="_blank" style="display:inline" onsubmit="setTimeout(()=>location.reload(),1500)">${hid("chave", KEY)}${hid("acao", "ch_lembrete")}${hid("k", k)}${hid("w", pw)}${hid("texto", t)}<button class="b">🛡️ Lembrete ao profissional</button></form>`;
             })()}
           </div>
         </article>`;
