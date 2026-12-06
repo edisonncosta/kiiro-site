@@ -1679,14 +1679,26 @@ function cortarPreto(im) {
     return out.toDataURL("image/jpeg", .9);
   } catch { return null; } // foto de outro site (bloqueada para leitura): fica como está
 }
+const cortes = new Map(); // foto original → versão recortada (ou null), para não recalcular
 document.addEventListener("load", e => {
   const im = e.target;
-  if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao") || !im.closest(".cg-foto")) return;
+  if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao")) return;
+  // vale nos cards e também dentro do perfil (foto grande, bolinha do profissional, fotos de trabalhos)
+  if (!im.closest(".cg-foto, .pf-img, .avatar, #lista, .galeria")) return;
   if (!im.dataset.cortada) {
     im.dataset.cortada = "1";
-    const novo = cortarPreto(im);
-    if (novo) { const b = im.closest(".cg-foto").querySelector(".cg-borrao"); if (b) b.src = novo; im.src = novo; return; }
+    const orig = im.currentSrc || im.src;
+    const novo = cortes.has(orig) ? cortes.get(orig) : cortarPreto(im);
+    cortes.set(orig, novo);
+    if (novo) {
+      const cg = im.closest(".cg-foto"); if (cg) { const b = cg.querySelector(".cg-borrao"); if (b) b.src = novo; }
+      const pf = im.closest(".pf-img");
+      if (pf) { pf.dataset.ampliar = novo; const fundo = pf.parentElement.querySelector(".pf-fundo"); if (fundo) fundo.style.backgroundImage = `url('${novo}')`; }
+      const gal = im.closest("[data-ampliar]"); if (gal && !pf) gal.dataset.ampliar = novo;
+      im.src = novo; return;
+    }
   }
+  if (!im.closest(".cg-foto")) return;
   const r = im.naturalWidth / im.naturalHeight; if (!r) return;
   // o quadro acompanha o formato da foto: aparece inteira, sem cortar nem esticar e sem fundo borrado.
   // Fora disso (muito alta ou muito comprida), o quadro para no limite e a foto aparece inteira com o fundo borrado.
