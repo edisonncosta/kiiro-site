@@ -349,6 +349,7 @@
   .cg-foto.inteira .cg-borrao{opacity:1}
   .cg-foto img:not(.cg-borrao){position:relative}
   .cg-foto.inteira img:not(.cg-borrao){object-fit:contain;object-position:50% 50%}
+  .cg-foto.esticada img:not(.cg-borrao){object-fit:fill}
   .cg-foto .foto-ini{font-size:3.4rem}
   .cg h3{font-size:1.05rem;font-weight:600;line-height:1.25;margin-top:.6rem}
   .cg .linha-nc{font-size:.88rem}
@@ -1649,8 +1650,11 @@ function corIni(nome) { let h = 0; for (const c of String(nome)) h = (h * 31 + c
 document.addEventListener("load", e => {
   const im = e.target;
   if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao") || !im.closest(".cg-foto")) return;
-  const r = im.naturalWidth / im.naturalHeight;
-  if (r && Math.abs(r - 4 / 3) > .25) im.closest(".cg-foto").classList.add("inteira");
+  const r = im.naturalWidth / im.naturalHeight, d = r / (4 / 3);
+  if (!r) return;
+  // diferença pequena (até ~12%): estica um pouco pra caber inteira (não dá pra notar); diferença grande: inteira com fundo borrado
+  if (d > 1.01 && d <= 1.12 || d < .99 && d >= .89) im.closest(".cg-foto").classList.add("esticada");
+  else if (d > 1.12 || d < .89) im.closest(".cg-foto").classList.add("inteira");
 }, true);
 function fotoDe(p) {
   const ini = `<div class="foto-ini ${corIni(p.nome)}" aria-hidden="true">${esc(iniciais(p.nome))}</div>`;
