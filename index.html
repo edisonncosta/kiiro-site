@@ -1655,7 +1655,7 @@ function cortarPreto(im) {
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
     const px = g.getImageData(0, 0, W, H).data;
-    const escuro = i => px[i] < 32 && px[i + 1] < 32 && px[i + 2] < 32;
+    const escuro = i => px[i] < 14 && px[i + 1] < 14 && px[i + 2] < 14; // preto de verdade (print de tela), não o azul-escuro de uma arte
     const linhaEscura = y => { let n = 0; for (let x = 0; x < W; x++) if (escuro((y * W + x) * 4)) n++; return n / W > .75; };
     const colEscura = (x, y0, y1) => { let n = 0; for (let y = y0; y < y1; y++) if (escuro((y * W + x) * 4)) n++; return n / (y1 - y0) > .95; };
     // trechos seguidos de linhas "com conteúdo"; nas pontas, trechos finos (barra do celular, "1 de 1", "Responder") são ignorados.
@@ -1688,9 +1688,9 @@ document.addEventListener("load", e => {
     if (novo) { const b = im.closest(".cg-foto").querySelector(".cg-borrao"); if (b) b.src = novo; im.src = novo; return; }
   }
   const r = im.naturalWidth / im.naturalHeight; if (!r) return;
-  // o quadro acompanha o formato da foto (de 4:5 em pé até 1,91:1 deitada, como no Instagram): aparece inteira, sem cortar nem esticar.
+  // o quadro acompanha o formato da foto: aparece inteira, sem cortar nem esticar e sem fundo borrado.
   // Fora disso (muito alta ou muito comprida), o quadro para no limite e a foto aparece inteira com o fundo borrado.
-  const box = im.closest(".cg-foto"), MIN = .8, MAX = 1.91;
+  const box = im.closest(".cg-foto"), MIN = .56, MAX = 3; // de 9:16 (em pé) a 3:1 (faixa deitada)
   box.style.aspectRatio = String(Math.min(MAX, Math.max(MIN, r)));
   box.classList.toggle("inteira", r < MIN || r > MAX);
 }, true);
