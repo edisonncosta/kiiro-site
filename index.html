@@ -1655,7 +1655,7 @@ function cortarPreto(im) {
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
     const px = g.getImageData(0, 0, W, H).data;
-    const escuro = i => px[i] < 14 && px[i + 1] < 14 && px[i + 2] < 14; // preto de verdade (print de tela), não o azul-escuro de uma arte
+    const escuro = i => { const mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]); return mx < 50 && mx - mn < 14; }; // preto ou cinza bem escuro (tela do celular), não o azul-escuro de uma arte
     const linhaEscura = y => { let n = 0; for (let x = 0; x < W; x++) if (escuro((y * W + x) * 4)) n++; return n / W > .75; };
     const colEscura = (x, y0, y1) => { let n = 0; for (let y = y0; y < y1; y++) if (escuro((y * W + x) * 4)) n++; return n / (y1 - y0) > .95; };
     // trechos seguidos de linhas "com conteúdo"; nas pontas, trechos finos (barra do celular, "1 de 1", "Responder") são ignorados.
