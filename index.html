@@ -1647,14 +1647,52 @@ $("mf-ver").addEventListener("click", () => { fecharFil(); document.querySelecto
 function iniciais(n) { return String(n).trim().split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase(); }
 function corIni(nome) { let h = 0; for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ["", "c2", "c3"][h % 3]; }
 // quando a foto do card grande carrega: se o formato for bem diferente do quadro (4:3), mostra inteira com fundo borrado
+/* print de tela (status do WhatsApp etc.) com faixas pretas em volta da arte: recorta o preto fora.
+   Olha a foto pequena, acha o maior bloco de linhas/colunas que não são "quase tudo escuro" e corta nele. */
+function cortarPreto(im) {
+  try {
+    const W = 120, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
+    const px = g.getImageData(0, 0, W, H).data;
+    const escuro = i => px[i] < 32 && px[i + 1] < 32 && px[i + 2] < 32;
+    const linhaEscura = y => { let n = 0; for (let x = 0; x < W; x++) if (escuro((y * W + x) * 4)) n++; return n / W > .75; };
+    const colEscura = (x, y0, y1) => { let n = 0; for (let y = y0; y < y1; y++) if (escuro((y * W + x) * 4)) n++; return n / (y1 - y0) > .95; };
+    // trechos seguidos de linhas "com conteúdo"; nas pontas, trechos finos (barra do celular, "1 de 1", "Responder") são ignorados.
+    // Corta só das pontas: o preto no meio da arte (arte de fundo preto) fica.
+    const runs = []; let ini = -1;
+    for (let y = 0; y <= H; y++) {
+      const ok = y < H && !linhaEscura(y);
+      if (ok && ini < 0) ini = y;
+      if (!ok && ini >= 0) { runs.push([ini, y]); ini = -1; }
+    }
+    const grandes = runs.filter(([a, b]) => b - a >= H * .12);
+    if (!grandes.length) return null;
+    let y0 = grandes[0][0], y1 = grandes[grandes.length - 1][1];
+    if (y1 - y0 < H * .2) return null;
+    let x0 = 0, x1 = W; while (x0 < W / 3 && colEscura(x0, y0, y1)) x0++; while (x1 > W * 2 / 3 && colEscura(x1 - 1, y0, y1)) x1--;
+    const corte = 1 - ((y1 - y0) * (x1 - x0)) / (W * H);
+    if (corte < .12) return null; // quase nada de preto: deixa como está
+    const k = im.naturalWidth / W, out = document.createElement("canvas");
+    out.width = Math.round((x1 - x0) * k); out.height = Math.round((y1 - y0) * k);
+    out.getContext("2d").drawImage(im, x0 * k, y0 * k, out.width, out.height, 0, 0, out.width, out.height);
+    return out.toDataURL("image/jpeg", .9);
+  } catch { return null; } // foto de outro site (bloqueada para leitura): fica como está
+}
 document.addEventListener("load", e => {
   const im = e.target;
   if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao") || !im.closest(".cg-foto")) return;
-  const r = im.naturalWidth / im.naturalHeight, d = r / (4 / 3);
-  if (!r) return;
-  // diferença pequena (até ~12%): estica um pouco pra caber inteira (não dá pra notar); diferença grande: inteira com fundo borrado
-  if (d > 1.01 && d <= 1.12 || d < .99 && d >= .89) im.closest(".cg-foto").classList.add("esticada");
-  else if (d > 1.12 || d < .89) im.closest(".cg-foto").classList.add("inteira");
+  if (!im.dataset.cortada) {
+    im.dataset.cortada = "1";
+    const novo = cortarPreto(im);
+    if (novo) { const b = im.closest(".cg-foto").querySelector(".cg-borrao"); if (b) b.src = novo; im.src = novo; return; }
+  }
+  const r = im.naturalWidth / im.naturalHeight; if (!r) return;
+  // o quadro acompanha o formato da foto (de 4:5 em pé até 1,91:1 deitada, como no Instagram): aparece inteira, sem cortar nem esticar.
+  // Fora disso (muito alta ou muito comprida), o quadro para no limite e a foto aparece inteira com o fundo borrado.
+  const box = im.closest(".cg-foto"), MIN = .8, MAX = 1.91;
+  box.style.aspectRatio = String(Math.min(MAX, Math.max(MIN, r)));
+  box.classList.toggle("inteira", r < MIN || r > MAX);
 }, true);
 function fotoDe(p) {
   const ini = `<div class="foto-ini ${corIni(p.nome)}" aria-hidden="true">${esc(iniciais(p.nome))}</div>`;
