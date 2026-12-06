@@ -468,6 +468,7 @@ export default async (req, context) => {
         cidade: txt("cidade", 400),
         cidadeBase: txt("cidade_base", 40), raio: txt("raio", 4),
         descricao: String(f.get("descricao") || "").trim().slice(0, 400),
+        instagram: String(f.get("instagram") || "").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30),
         experiencia: txt("experiencia"), dedicacao: txt("dedicacao"), urgencia: txt("urgencia"),
         dias: f.getAll("dias").map(String).join(", ").slice(0, 80), orcamento: txt("orcamento"), mei: txt("mei"),
         em: new Date().toISOString(),
@@ -640,6 +641,7 @@ export default async (req, context) => {
         <div class="ed-l">Até onde atende<div class="ed-chips ed-raio">${[["0", "Só na cidade"], ["15", "15 km"], ["30", "30 km"], ["50", "50 km"]].map(([v, t]) => `<label><input type="radio" name="raio" value="${v}"${String(p.raio || "") === v ? " checked" : ""}> ${t}</label>`).join("")}</div></div>
         <div class="ed-l">Cidades onde aparece<div class="ed-cids" data-atual="${esc(p.cidade)}"></div><input type="hidden" name="cidade" value="${esc(p.cidade)}"><small class="ed-dica">Escolha a cidade principal e a distância: as cidades se marcam sozinhas. Dá para tirar ou pôr alguma tocando.</small></div>
         <label class="ed-l">Descrição<textarea name="descricao" maxlength="400" rows="4">${esc(p.descricao || "")}</textarea></label>
+        <label class="ed-l">Instagram<input name="instagram" value="${esc(p.instagram ? "@" + p.instagram : "")}" maxlength="31" placeholder="@perfil (opcional · aparece no perfil)" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
         <div class="ed-g">
           ${sel("experiencia", "Experiência", ["Menos de 1 ano", "1 a 3 anos", "3 a 5 anos", "Mais de 5 anos"], p.experiencia)}
           ${sel("dedicacao", "Dedicação", ["Minha profissão principal", "Uma renda extra"], p.dedicacao)}
