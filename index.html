@@ -362,9 +362,14 @@
   .fil-ir svg{width:18px;height:18px}
   .fil-trilho{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;margin:0 -1.25rem;padding:0 1.25rem .4rem;scrollbar-width:none}
   .fil-trilho::-webkit-scrollbar{display:none}
-  .mc{flex:none;width:44%;max-width:210px;scroll-snap-align:start;cursor:pointer;min-width:0}
-  .mc-foto{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--sun-soft)}
+  .mc{flex:none;--h:min(44vw,210px);width:calc(var(--h) * var(--r,1));scroll-snap-align:start;cursor:pointer;min-width:0;transition:width .2s}
+  .mc-foto{position:relative;height:var(--h);border-radius:16px;overflow:hidden;background:var(--sun-soft)}
   .mc-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .mc-foto .cg-borrao{position:absolute;inset:0;filter:blur(18px) saturate(1.2) brightness(.92);transform:scale(1.25);opacity:0;transition:opacity .2s}
+  .mc-foto.inteira .cg-borrao{opacity:1}
+  .mc-foto img:not(.cg-borrao){position:relative}
+  .mc-foto.inteira img:not(.cg-borrao){object-fit:contain;object-position:50% 50%}
+  .mc .faz{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mc-foto .foto-ini{font-size:2.6rem}
   /* selo no canto de baixo da foto (como o "60% OFF" do 99) */
   .selo-ft{position:absolute;left:0;top:0;max-width:calc(100% - 1rem);border-radius:0 0 16px 0 !important;padding:.3rem .8rem .32rem .7rem;font-size:.72rem;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.18)}
@@ -1687,20 +1692,25 @@ document.addEventListener("load", e => {
   const im = e.target;
   if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao")) return;
   // vale nos cards e também dentro do perfil (foto grande, bolinha do profissional, fotos de trabalhos)
-  if (!im.closest(".cg-foto, .pf-img, .avatar, #lista, .galeria")) return;
+  if (!im.closest(".cg-foto, .mc-foto, .pf-img, .avatar, #lista, .galeria")) return;
   if (!im.dataset.cortada) {
     im.dataset.cortada = "1";
     const orig = im.currentSrc || im.src;
     const novo = cortes.has(orig) ? cortes.get(orig) : cortarPreto(im);
     cortes.set(orig, novo);
     if (novo) {
-      const cg = im.closest(".cg-foto"); if (cg) { const b = cg.querySelector(".cg-borrao"); if (b) b.src = novo; }
+      const cg = im.closest(".cg-foto, .mc-foto"); if (cg) { const b = cg.querySelector(".cg-borrao"); if (b) b.src = novo; }
       const pf = im.closest(".pf-img");
       if (pf) { pf.dataset.ampliar = novo; const fundo = pf.parentElement.querySelector(".pf-fundo"); if (fundo) fundo.style.backgroundImage = `url('${novo}')`; }
       const gal = im.closest("[data-ampliar]"); if (gal && !pf) gal.dataset.ampliar = novo;
       im.src = novo; return;
     }
   }
+  // cards quadrados (fileiras por serviço): todos do mesmo tamanho; se a foto não for quase quadrada, aparece inteira com fundo borrado
+  const mc = im.closest(".mc-foto");
+  // a altura das fileiras é a mesma; a largura do card acompanha a foto (mais deitada = card mais largo), entre 0,7 e 1,6
+  if (mc) { const r = im.naturalWidth / im.naturalHeight; if (!r) return; const card = mc.closest(".mc");
+    card.style.setProperty("--r", String(Math.min(1.6, Math.max(.7, r)))); mc.classList.toggle("inteira", r > 1.6 || r < .7); return; }
   if (!im.closest(".cg-foto")) return;
   const r = im.naturalWidth / im.naturalHeight; if (!r) return;
   // o quadro acompanha o formato da foto: aparece inteira, sem cortar nem esticar e sem fundo borrado.
@@ -1803,6 +1813,7 @@ function cardMini(p) {
   return `
   <article class="mc" data-perfil="${esc(p.id)}">
     <div class="mc-foto">
+      ${p.foto ? `<img class="cg-borrao" src="${esc(p.foto)}" alt="" aria-hidden="true" loading="lazy">` : ""}
       ${fotoDe(p)}
       ${seloFoto(p)}
       <button class="fav ${favs.has(String(p.id)) ? "on" : ""}" type="button" data-fav="${esc(p.id)}" aria-label="Salvar ${esc(p.nome)}" aria-pressed="${favs.has(String(p.id))}">${icoCoracao}</button>
