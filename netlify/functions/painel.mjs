@@ -661,14 +661,14 @@ export default async (req, context) => {
     html = `
       ${aviso ? `<p class="aviso">${esc(aviso)}</p>` : ""}
       ${erro ? `<p class="aviso ruim">${esc(erro)}</p>` : ""}
-      <div class="topo-pro"><input id="filtro" type="search" placeholder="Procurar por nome, serviço ou cidade" aria-label="Procurar profissional"><span>${visiveis} no site · ${pros.filter((p) => p.oculto).length} ocultos${nFora ? ` · <a href="#" onclick="document.getElementById('filtro').value='fora da lista';document.getElementById('filtro').dispatchEvent(new Event('input'));return false">${nFora} com serviço fora da lista</a>` : ""}</span></div>
+      <div class="topo-pro"><input id="filtro" type="search" placeholder="Procurar por nome, serviço ou cidade" aria-label="Procurar profissional"><span>${visiveis} no site · ${(() => { const n = pros.filter((p) => p.oculto).length; return n ? `<a href="#" onclick="document.getElementById('filtro').value='oculto';document.getElementById('filtro').dispatchEvent(new Event('input'));return false">${n} ${n === 1 ? "oculto" : "ocultos"}</a>` : "0 ocultos"; })()}${nFora ? ` · <a href="#" onclick="document.getElementById('filtro').value='fora da lista';document.getElementById('filtro').dispatchEvent(new Event('input'));return false">${nFora} com serviço fora da lista</a>` : ""}</span></div>
       ${pros.map((p) => {
         const nome1 = String(p.nome).split(" ")[0];
         const msg = `Oi, ${nome1}! Aqui é da Kiiro 💛 Para atualizar seu perfil (foto, serviços, cidades ou fotos de trabalhos), é só preencher de novo com o mesmo WhatsApp: ${base}/cadastro . Suas avaliações continuam.`;
         const formFoto = (acao, rot, varias) => `<form class="ffoto" method="post" action="/painel" enctype="multipart/form-data"><input type="hidden" name="chave" value="${esc(KEY)}"><input type="hidden" name="acao" value="${acao}"><input type="hidden" name="w" value="${esc(p.whatsapp)}"><label class="b">${rot}<input type="file" name="arquivo" accept="image/*" ${varias ? "multiple" : ""} hidden></label></form>`;
         const form = (acao, rot, cls, confirma) => `<form method="post" action="/painel"${confirma ? ` onsubmit="return confirm('${confirma}')"` : ""}><input type="hidden" name="chave" value="${esc(KEY)}"><input type="hidden" name="acao" value="${acao}"><input type="hidden" name="w" value="${esc(p.whatsapp)}"><input type="hidden" name="ids" value="${esc((p.ids || [p.id]).join(","))}"><button class="b ${cls}" type="submit">${rot}</button></form>`;
         return `
-        <article class="pro ${p.oculto ? "oculto" : ""}" data-editado="${p.editado ? 1 : ""}" id="${esc(p.whatsapp)}" data-busca="${esc((p.nome + " " + (p.categorias || []).join(" ") + " " + p.cidade + (semServ(p) ? " fora da lista" : "")).toLowerCase())}">
+        <article class="pro ${p.oculto ? "oculto" : ""}" data-editado="${p.editado ? 1 : ""}" id="${esc(p.whatsapp)}" data-busca="${esc((p.nome + " " + (p.categorias || []).join(" ") + " " + p.cidade + (semServ(p) ? " fora da lista" : "") + (p.oculto ? " oculto" : "")).toLowerCase())}">
           <div class="pro-l">
             ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : `<span class="ini">${esc(String(p.nome)[0] || "?")}</span>`}
             <div>
