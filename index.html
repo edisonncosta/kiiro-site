@@ -344,6 +344,11 @@
   .cg{cursor:pointer;min-width:0}
   .cg-foto{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--sun-soft)}
   .cg-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  /* foto que não é 4:3 (arte deitada, foto em pé): aparece inteira, com a própria foto borrada no fundo, sem cortar */
+  .cg-foto .cg-borrao{position:absolute;inset:0;filter:blur(22px) saturate(1.2) brightness(.92);transform:scale(1.25);opacity:0;transition:opacity .2s}
+  .cg-foto.inteira .cg-borrao{opacity:1}
+  .cg-foto img:not(.cg-borrao){position:relative}
+  .cg-foto.inteira img:not(.cg-borrao){object-fit:contain;object-position:50% 50%}
   .cg-foto .foto-ini{font-size:3.4rem}
   .cg h3{font-size:1.05rem;font-weight:600;line-height:1.25;margin-top:.6rem}
   .cg .linha-nc{font-size:.88rem}
@@ -1640,6 +1645,13 @@ $("mf-ver").addEventListener("click", () => { fecharFil(); document.querySelecto
 
 function iniciais(n) { return String(n).trim().split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase(); }
 function corIni(nome) { let h = 0; for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ["", "c2", "c3"][h % 3]; }
+// quando a foto do card grande carrega: se o formato for bem diferente do quadro (4:3), mostra inteira com fundo borrado
+document.addEventListener("load", e => {
+  const im = e.target;
+  if (!(im instanceof HTMLImageElement) || im.classList.contains("cg-borrao") || !im.closest(".cg-foto")) return;
+  const r = im.naturalWidth / im.naturalHeight;
+  if (r && Math.abs(r - 4 / 3) > .25) im.closest(".cg-foto").classList.add("inteira");
+}, true);
 function fotoDe(p) {
   const ini = `<div class="foto-ini ${corIni(p.nome)}" aria-hidden="true">${esc(iniciais(p.nome))}</div>`;
   return p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" onerror="this.outerHTML='${ini.replace(/'/g, "&#39;").replace(/"/g, "&quot;")}'">` : ini;
@@ -1712,6 +1724,7 @@ function cardGrande(p) {
   return `
   <article class="cg" data-perfil="${esc(p.id)}">
     <div class="cg-foto">
+      ${p.foto ? `<img class="cg-borrao" src="${esc(p.foto)}" alt="" aria-hidden="true" loading="lazy">` : ""}
       ${fotoDe(p)}
       ${seloFoto(p)}
       <button class="fav ${favs.has(String(p.id)) ? "on" : ""}" type="button" data-fav="${esc(p.id)}" aria-label="Salvar ${esc(p.nome)}" aria-pressed="${favs.has(String(p.id))}">${icoCoracao}</button>
