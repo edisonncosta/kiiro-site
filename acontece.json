@@ -1,115 +1,51 @@
 {
-  "atualizado": "2026-12-03",
+  "atualizado": "2026-12-07",
   "eventos": [
     {
-      "nome": "Exposição do Kennel Clube",
-      "cidade": "Tramandaí",
-      "local": "Parque Municipal de Eventos Dr. Eliseu Lemos Padilha",
-      "dia": "2026-12-04",
-      "ate": "2026-12-06",
-      "hora": "",
-      "marcas": [
-        "Pra crianças"
-      ],
-      "desc": "Competição de cães de raça com avaliação de beleza, comportamento e agilidade.",
-      "fonte": "https://tramandai.rs.gov.br/evento/257",
-      "imagem": "https://tramandai.rs.gov.br/download/miniaturas/w1400_conteudos_imagens_c9c519140d20e1da36e9ac60.webp",
-      "sid": "exposicaodokennelclubetramandai20261204"
-    },
-    {
-      "nome": "Summer 48K",
-      "cidade": "Capão da Canoa",
-      "local": "",
-      "dia": "2026-12-05",
-      "hora": "6h30",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Prova de corrida de longa distância no início do verão.",
-      "fonte": "https://corridasderuars.com.br/evento/summer-48k-11/",
-      "fontes": [
-        "https://corridasderuars.com.br/eventos/"
-      ],
-      "sid": "summer48kcapaodacanoa20261205"
-    },
-    {
-      "nome": "Festival COMPCD Beach",
-      "cidade": "Imbé",
-      "local": "Ginásio de Esportes Floreal Sala, Rua Sobradinho, 149, Centro",
-      "dia": "2026-12-05",
-      "hora": "8h às 20h",
+      "nome": "Concerto de Natal da Orquestra Jovem do RS",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Paróquia Santo Antônio, Rua Coronel José Maciel, 241",
+      "dia": "2026-12-08",
+      "hora": "20h30",
       "marcas": [
         "Grátis",
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "Apresentação natalina gratuita da Orquestra Jovem do RS dentro da igreja matriz.",
+      "fonte": "https://expansao.co/orquestra-jovem-do-rs-apresenta-concerto-de-natal-em-santo-antonio-da-patrulha-na-terca/",
+      "fontes": [
+        "https://agorars.com/cultura/orquestra-jovem-do-rs-leva-a-magia-do-natal-a-santo-antonio-da-patrulha/"
+      ],
+      "sid": "concertodenataldaorquestrajovemdorssantoantoniodapatrulha20261208"
+    },
+    {
+      "nome": "Jogo das Estrelas – final da Taça Cidreira de Futsal",
+      "cidade": "Cidreira",
+      "local": "Complexo Esportivo Marcílio Dias (Ginásio Municipal), Av. do Valão, 61",
+      "dia": "2026-12-09",
+      "hora": "20h às 23h",
+      "marcas": [
         "Esporte",
-        "Comunidade"
-      ],
-      "desc": "Um dia inteiro de esporte, cultura e inclusão para pessoas com deficiência e toda a comunidade.",
-      "fonte": "https://www.correiodoimbe.com.br/noticia/festival-compcd-beach-tera-um-dia-inteiro-de-atracoes-esporte-cultura-e-inclusao-em-imbe",
-      "sid": "festivalcompcdbeachimbe20261205"
-    },
-    {
-      "nome": "Show Nacional com Frei Gilson",
-      "cidade": "Mostardas",
-      "local": "Parque de Evangelização Bruno Sessim, RSC-101 km 255",
-      "dia": "2026-12-06",
-      "hora": "",
-      "marcas": [
         "Música",
         "Comunidade"
       ],
-      "desc": "Show católico de Frei Gilson promovido pela paróquia, com ingressos à venda.",
-      "fonte": "https://uticket.com.br/evento/ingressos-show-nacional-com-frei-gilson-mostardasrs/01LK4R0QTXCPYK",
-      "fontes": [
-        "https://leouve.com.br/eventos/mostardas-recebe-show-nacional-de-frei-gilson-em-dezembro/",
-        "https://maisnova.com.br/noticias/conta-ai/03-11-2026/show-nacional-com-frei-gilson-em-mostardasrs-todos-os-caminhos-levam-para-mostardas",
-        "https://www.aguiatrips.com.br/agenda/bate-volta/show-frei-gilson-mostardas-rs-frei-gilson-06122026"
-      ],
-      "imagem": "https://uploads.leouve.com.br/2026/09/WhatsApp-Image-2026-09-25-at-07.07.48.jpeg",
-      "sid": "shownacionalcomfreigilsonmostardas20261206"
+      "desc": "Noite de encerramento da Taça Cidreira de Futsal com a grande final e shows logo depois dos jogos.",
+      "fonte": "https://cidreira.rs.gov.br/eventos/jogo-das-estrelas",
+      "sid": "jogodasestrelasfinaldatacacidreiradefutsalcidreira20261209"
     },
     {
-      "nome": "11ª Rústica dos Bancários do Litoral Norte",
-      "cidade": "Tramandaí",
-      "local": "",
-      "dia": "2026-12-06",
-      "hora": "8h",
+      "nome": "2ª Corrida do Arroz – Corrida de Orientação",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Santo Antônio da Patrulha",
+      "dia": "2026-12-12",
+      "hora": "16h",
       "marcas": [
         "Esporte"
       ],
-      "desc": "Corrida rústica tradicional organizada pelos bancários da região.",
-      "fonte": "https://corridasderuars.com.br/evento/11a-rustica-dos-bancarios-do-litoral-norte/",
-      "fontes": [
-        "https://corridasderuars.com.br/eventos/"
-      ],
-      "sid": "11arusticadosbancariosdolitoralnortetramandai20261206"
-    },
-    {
-      "nome": "Lançamento do Natal Premiado Torres",
-      "cidade": "Torres",
-      "local": "Praça XV de Novembro, Centro",
-      "dia": "2026-12-06",
-      "hora": "18h",
-      "marcas": [
-        "Música",
-        "Comunidade"
-      ],
-      "desc": "Abertura da campanha de Natal do comércio com apresentação do Quarteto de Cordas da UCS Torres.",
-      "fonte": "https://torres.rs.gov.br/2026/11/27/natal-premiado-torres-lancamento-da-campanha-no-comercio-acontece-dia-6-de-dezembro-na-praca-xv/",
-      "imagem": "https://torres.rs.gov.br/wp-content/uploads/2026/11/CAPA-NP.jpg",
-      "sid": "lancamentodonatalpremiadotorrestorres20261206"
-    },
-    {
-      "nome": "7º Mountain Bike Sesc Osório",
-      "cidade": "Osório",
-      "local": "Morro da Borússia (largada em frente à Igreja São Sebastião)",
-      "dia": "2026-12-06",
-      "hora": "7h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Prova de mountain bike pelas estradas e trilhas do Morro da Borússia.",
-      "fonte": "https://www.jornaldocomercio.com/jornal-cidades/2026/11/1271786-ultimos-dias-de-inscricao-para-o-7-mountain-bike-sesc-osorio.html",
-      "sid": "7omountainbikesescosorioosorio20261206"
+      "desc": "Corrida de orientação com percursos de 2, 4 e 6 km.",
+      "fonte": "https://corridasderuars.com.br/evento/2a-corrida-do-arroz-corrida-de-orientacao/",
+      "sid": "2acorridadoarrozcorridadeorientacaosantoantoniodapatrulha20261212"
     },
     {
       "nome": "2º Desafio Volta da Lagoa",
@@ -128,19 +64,6 @@
       "sid": "2odesafiovoltadalagoatorres20261212"
     },
     {
-      "nome": "2ª Corrida do Arroz – Corrida de Orientação",
-      "cidade": "Santo Antônio da Patrulha",
-      "local": "Santo Antônio da Patrulha",
-      "dia": "2026-12-12",
-      "hora": "16h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida de orientação com percursos de 2, 4 e 6 km.",
-      "fonte": "https://corridasderuars.com.br/evento/2a-corrida-do-arroz-corrida-de-orientacao/",
-      "sid": "2acorridadoarrozcorridadeorientacaosantoantoniodapatrulha20261212"
-    },
-    {
       "nome": "Rústica da 4ª Semana dos Corretores de Imóveis de Imbé",
       "cidade": "Imbé",
       "local": "",
@@ -157,6 +80,19 @@
       "sid": "rusticada4asemanadoscorretoresdeimoveisdeimbeimbe20261213"
     },
     {
+      "nome": "Bons Ventos Run",
+      "cidade": "Osório",
+      "local": "Osório",
+      "dia": "2026-12-13",
+      "hora": "7h",
+      "marcas": [
+        "Esporte"
+      ],
+      "desc": "Corrida de rua em Osório na terra dos ventos.",
+      "fonte": "https://corridasderuars.com.br/evento/bons-ventos-run/",
+      "sid": "bonsventosrunosorio20261213"
+    },
+    {
       "nome": "Marcha pra Jesus com show de Gabriela Rocha",
       "cidade": "Tramandaí",
       "local": "Saída em frente à Prefeitura até o letreiro Eu Amo Tramandaí",
@@ -170,19 +106,6 @@
       "fonte": "https://tramandai.rs.gov.br/evento/290",
       "imagem": "https://tramandai.rs.gov.br/conteudos_imagens/492c3044f67c502a190972cc.jpg",
       "sid": "marchaprajesuscomshowdegabrielarochatramandai20261213"
-    },
-    {
-      "nome": "Bons Ventos Run",
-      "cidade": "Osório",
-      "local": "Osório",
-      "dia": "2026-12-13",
-      "hora": "7h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida de rua em Osório na terra dos ventos.",
-      "fonte": "https://corridasderuars.com.br/evento/bons-ventos-run/",
-      "sid": "bonsventosrunosorio20261213"
     },
     {
       "nome": "Aniversário de 169 anos de Osório com César Oliveira e Rogério Melo",
@@ -264,18 +187,22 @@
       "sid": "artbatnoprivilegexangrilaxangrila20261228"
     },
     {
-      "nome": "NUY Réveillon 2027",
-      "cidade": "Xangri-Lá",
-      "local": "Nuy Fresh Club, Av. Central, 2060",
+      "nome": "Réveillon de Capão da Canoa",
+      "cidade": "Capão da Canoa",
+      "local": "Largo do Baronda, Avenida Beira-Mar",
       "dia": "2026-12-31",
-      "hora": "23h55",
+      "hora": "",
       "marcas": [
-        "Festa",
-        "Música"
+        "Grátis",
+        "Música",
+        "Festa"
       ],
-      "desc": "Festa de virada até o nascer do sol. Proibido para menores de 18 anos.",
-      "fonte": "https://www.sympla.com.br/evento/nuy-reveillon-2027/3557594",
-      "sid": "nuyreveillon2027xangrila2026-12-31"
+      "desc": "Virada gratuita ao ar livre com show da Turma do Pagode e fogos à meia-noite.",
+      "fonte": "https://guiadecapao.com.br/eventos-em-capao-da-canoa/",
+      "fontes": [
+        "https://guiadecapao.com.br/reveillon-em-capao-da-canoa/"
+      ],
+      "sid": "reveillondecapaodacanoacapaodacanoa20261231"
     },
     {
       "nome": "Desafio das Plataformas 21k Cidreira-Tramandaí",
@@ -309,22 +236,18 @@
       "sid": "reveillon2027detramandaitramandai20261231"
     },
     {
-      "nome": "Réveillon de Capão da Canoa",
-      "cidade": "Capão da Canoa",
-      "local": "Largo do Baronda, Avenida Beira-Mar",
+      "nome": "NUY Réveillon 2027",
+      "cidade": "Xangri-Lá",
+      "local": "Nuy Fresh Club, Av. Central, 2060",
       "dia": "2026-12-31",
-      "hora": "",
+      "hora": "23h55",
       "marcas": [
-        "Grátis",
-        "Música",
-        "Festa"
+        "Festa",
+        "Música"
       ],
-      "desc": "Virada gratuita ao ar livre com show da Turma do Pagode e fogos à meia-noite.",
-      "fonte": "https://guiadecapao.com.br/eventos-em-capao-da-canoa/",
-      "fontes": [
-        "https://guiadecapao.com.br/reveillon-em-capao-da-canoa/"
-      ],
-      "sid": "reveillondecapaodacanoacapaodacanoa20261231"
+      "desc": "Festa de virada até o nascer do sol. Proibido para menores de 18 anos.",
+      "fonte": "https://www.sympla.com.br/evento/nuy-reveillon-2027/3557594",
+      "sid": "nuyreveillon2027xangrila2026-12-31"
     },
     {
       "nome": "Réveillon Privilège Xangri-Lá com Dubdogz",
@@ -389,22 +312,6 @@
       "sid": "corrida6anosbyjoytramandai20270109"
     },
     {
-      "nome": "21ª TTT – Travessia Torres-Tramandaí",
-      "cidade": "Torres",
-      "local": "",
-      "dia": "2027-01-16",
-      "hora": "6h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Tradicional travessia de corrida pela orla entre Torres e Tramandaí.",
-      "fonte": "https://corridasderuars.com.br/evento/21a-ttt-travessia-torres-tramandai/",
-      "fontes": [
-        "https://corridasderuars.com.br/eventos/"
-      ],
-      "sid": "21attttravessiatorrestramandaitorres20270116"
-    },
-    {
       "nome": "5º Imbé Night Run",
       "cidade": "Imbé",
       "local": "",
@@ -419,6 +326,22 @@
         "https://corridasderuars.com.br/eventos/"
       ],
       "sid": "5oimbenightrunimbe20270116"
+    },
+    {
+      "nome": "21ª TTT – Travessia Torres-Tramandaí",
+      "cidade": "Torres",
+      "local": "",
+      "dia": "2027-01-16",
+      "hora": "6h",
+      "marcas": [
+        "Esporte"
+      ],
+      "desc": "Tradicional travessia de corrida pela orla entre Torres e Tramandaí.",
+      "fonte": "https://corridasderuars.com.br/evento/21a-ttt-travessia-torres-tramandai/",
+      "fontes": [
+        "https://corridasderuars.com.br/eventos/"
+      ],
+      "sid": "21attttravessiatorrestramandaitorres20270116"
     },
     {
       "nome": "8ª Rústica Tricolor",
@@ -451,6 +374,22 @@
         "https://sopacultural.com/planeta-atlantida-anuncia-datas-para-edicao-de-2027/"
       ],
       "sid": "planetaatlantida2027xangrila20270129"
+    },
+    {
+      "nome": "Carna Run",
+      "cidade": "Torres",
+      "local": "",
+      "dia": "2027-01-30",
+      "hora": "19h",
+      "marcas": [
+        "Esporte"
+      ],
+      "desc": "Corrida noturna com clima de carnaval em Torres.",
+      "fonte": "https://corridasderuars.com.br/evento/carna-run/",
+      "fontes": [
+        "https://corridasderuars.com.br/eventos/"
+      ],
+      "sid": "carnaruntorres20270130"
     }
   ]
 }
