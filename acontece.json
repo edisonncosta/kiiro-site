@@ -1,38 +1,20 @@
 {
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-10",
   "eventos": [
     {
-      "nome": "Concerto de Natal da Orquestra Jovem do RS",
+      "nome": "Bailes do Rodeio de Santo Antônio da Patrulha",
       "cidade": "Santo Antônio da Patrulha",
-      "local": "Paróquia Santo Antônio, Rua Coronel José Maciel, 241",
-      "dia": "2026-12-08",
-      "hora": "20h30",
+      "local": "Sindicato Rural, KM 47, Parada 172, Barro Vermelho",
+      "dia": "2026-12-10",
+      "ate": "2026-12-12",
+      "hora": "23h",
       "marcas": [
-        "Grátis",
         "Música",
-        "Comunidade"
+        "Festa"
       ],
-      "desc": "Apresentação natalina gratuita da Orquestra Jovem do RS dentro da igreja matriz.",
-      "fonte": "https://expansao.co/orquestra-jovem-do-rs-apresenta-concerto-de-natal-em-santo-antonio-da-patrulha-na-terca/",
-      "fontes": [
-        "https://agorars.com/cultura/orquestra-jovem-do-rs-leva-a-magia-do-natal-a-santo-antonio-da-patrulha/"
-      ],
-      "sid": "concertodenataldaorquestrajovemdorssantoantoniodapatrulha20261208"
-    },
-    {
-      "nome": "Jogo das Estrelas – final da Taça Cidreira de Futsal",
-      "cidade": "Cidreira",
-      "local": "Complexo Esportivo Marcílio Dias (Ginásio Municipal), Av. do Valão, 61",
-      "dia": "2026-12-09",
-      "hora": "20h às 23h",
-      "marcas": [
-        "Esporte",
-        "Música",
-        "Comunidade"
-      ],
-      "desc": "Noite de encerramento da Taça Cidreira de Futsal com a grande final e shows logo depois dos jogos.",
-      "fonte": "https://cidreira.rs.gov.br/eventos/jogo-das-estrelas",
-      "sid": "jogodasestrelasfinaldatacacidreiradefutsalcidreira20261209"
+      "desc": "Três noites de baile gaúcho durante o rodeio, com João Luiz Corrêa, Tchê Chaleira, JJSV e outras bandas.",
+      "fonte": "https://www.sympla.com.br/evento/bailes-rodeio-santo-antonio-da-patrulha-2026/3651082",
+      "sid": "bailesdorodeiodesantoantoniodapatrulhasantoantoniodapatrulha20261210"
     },
     {
       "nome": "2ª Corrida do Arroz – Corrida de Orientação",
@@ -91,6 +73,17 @@
       "desc": "Corrida de rua em Osório na terra dos ventos.",
       "fonte": "https://corridasderuars.com.br/evento/bons-ventos-run/",
       "sid": "bonsventosrunosorio20261213"
+    },
+    {
+      "nome": "Ivangélica – Ela Tem o Tino",
+      "cidade": "Torres",
+      "local": "SAPT – Associação dos Amigos da Praia de Torres, Rua Kalil Sehbe, 05",
+      "dia": "2026-12-13",
+      "hora": "20h",
+      "marcas": [],
+      "desc": "Show de humor da Ivangélica sobre o dia a dia, com bastante interação com a plateia.",
+      "fonte": "https://www.sympla.com.br/evento/ivangelica-ela-tem-o-tino-em-torres-rs/3553915",
+      "sid": "ivangelicaelatemotinotorres20261213"
     },
     {
       "nome": "Marcha pra Jesus com show de Gabriela Rocha",
@@ -264,6 +257,36 @@
       "sid": "reveillonprivilegexangrilacomdubdogzxangrila20261231"
     },
     {
+      "nome": "Estação Verão Sesc Torres",
+      "cidade": "Torres",
+      "local": "Casa de praia do Sesc",
+      "dia": "2027-01-02",
+      "ate": "2027-02-09",
+      "hora": "",
+      "marcas": [
+        "Esporte",
+        "Pra crianças"
+      ],
+      "desc": "Temporada do Sesc na praia com empréstimo de material esportivo, aulões, quadras e banho de mar inclusivo.",
+      "fonte": "https://www.jornaldocomercio.com/jornal-cidades/2026/12/1273135-quatro-cidades-do-litoral-gaucho-vao-receber-casa-de-verao-do-sesc.html",
+      "sid": "estacaoveraosesctorrestorres20270102"
+    },
+    {
+      "nome": "Estação Verão Sesc Tramandaí",
+      "cidade": "Tramandaí",
+      "local": "Casa de praia do Sesc",
+      "dia": "2027-01-02",
+      "ate": "2027-02-09",
+      "hora": "",
+      "marcas": [
+        "Esporte",
+        "Pra crianças"
+      ],
+      "desc": "Temporada do Sesc na praia com empréstimo de material esportivo, aulões, quadras e banho de mar inclusivo.",
+      "fonte": "https://www.jornaldocomercio.com/jornal-cidades/2026/12/1273135-quatro-cidades-do-litoral-gaucho-vao-receber-casa-de-verao-do-sesc.html",
+      "sid": "estacaoveraosesctramandaitramandai20270102"
+    },
+    {
       "nome": "11ª Corrida Abertura de Temporada Tramandaí",
       "cidade": "Tramandaí",
       "local": "",
@@ -342,6 +365,34 @@
         "https://corridasderuars.com.br/eventos/"
       ],
       "sid": "21attttravessiatorrestramandaitorres20270116"
+    },
+    {
+      "nome": "NUY Esbórnia Full Open Bar",
+      "cidade": "Xangri-Lá",
+      "local": "NUY, Av. Central, 2060",
+      "dia": "2027-01-16",
+      "hora": "23h30",
+      "marcas": [
+        "Música",
+        "Festa"
+      ],
+      "desc": "Festa open bar com DJs do Esbórnia Music Stage e show do Samba Real ao amanhecer.",
+      "fonte": "https://www.sympla.com.br/evento/nuy-esbornia-full-open-bar-16-janeiro-sabado/3577442",
+      "sid": "nuyesborniafullopenbarxangrila20270116"
+    },
+    {
+      "nome": "Paleta Atlântida 2027",
+      "cidade": "Xangri-Lá",
+      "local": "Beira-mar de Atlântida",
+      "dia": "2027-01-23",
+      "hora": "",
+      "marcas": [
+        "Comida",
+        "Festa"
+      ],
+      "desc": "Edição de 10 anos do grande churrasco à beira-mar de Atlântida, com novo espaço gastronômico à la carte.",
+      "fonte": "https://www.jornaldocomercio.com/geral/2026/12/1272351-paleta-atlantida-2027-ja-tem-data-para-acontecer-23-de-janeiro.html",
+      "sid": "paletaatlantida2027xangrila20270123"
     },
     {
       "nome": "8ª Rústica Tricolor",
