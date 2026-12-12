@@ -924,8 +924,9 @@
 <script>
 (function () {
   const el = document.getElementById("aviso-seg");
-  let visto = false; try { visto = sessionStorage.getItem("kiiro-aviso-seg") === "1"; sessionStorage.setItem("kiiro-aviso-seg", "1"); } catch {}
-  if (visto) { el.remove(); return; }
+  // aparece ao abrir o app; não repete se a pessoa voltou há menos de 20 min (o Safari guarda a sessão da aba)
+  let visto = false; try { const t = +localStorage.getItem("kiiro-aviso-seg-em") || 0; visto = Date.now() - t < 20 * 60e3; if (!visto) localStorage.setItem("kiiro-aviso-seg-em", Date.now()); } catch {}
+  if (visto && !/[?&]aviso\b/.test(location.search)) { el.remove(); return; }
   const espera = document.getElementById("abertura") ? 2400 : 700;
   const fechar = () => { el.classList.remove("on"); setTimeout(() => el.remove(), 450); };
   setTimeout(() => { el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on"))); setTimeout(fechar, 6000); }, espera);
