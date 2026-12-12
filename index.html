@@ -903,6 +903,36 @@
 })();
 </script>
 
+<div class="aviso-seg" id="aviso-seg" role="status" aria-live="polite" hidden>
+  <span class="as-ico"><img src="img/aviso-seguranca.png" alt="" onerror="this.replaceWith(document.getElementById('as-ico-svg').content.cloneNode(true))"></span>
+  <span class="as-txt"><b>Combine com cuidado</b><small>A Kiiro não verifica os profissionais</small></span>
+</div>
+<template id="as-ico-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1F3FA8"/><path d="M24 11l10 4v8c0 7-4.5 12-10 14-5.5-2-10-7-10-14v-8z" fill="#FFFDF4"/><path d="M19.5 24l3.2 3.2 6-6.4" fill="none" stroke="#1F3FA8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 30l7 12H29z" fill="#FFC400" stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 34v4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="36" cy="40.2" r="1" fill="#1a1a1a"/></svg></template>
+<style>
+.aviso-seg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:9000;display:flex;align-items:center;gap:12px;
+  padding:8px 22px 8px 8px;border-radius:999px;background:#141414;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35);
+  width:max-content;max-width:calc(100vw - 24px);transform:translate(-50%,30px);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .35s;cursor:pointer}
+.aviso-seg.on{transform:translate(-50%,0);opacity:1}
+.aviso-seg .as-ico{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;border:3px solid #fff}
+.aviso-seg .as-ico img,.aviso-seg .as-ico svg{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.aviso-seg .as-txt{display:flex;flex-direction:column;line-height:1.2}
+.aviso-seg b{font-size:1rem;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.aviso-seg small{white-space:nowrap}
+.aviso-seg b,.aviso-seg small{white-space:nowrap}
+.aviso-seg small{font-size:.74rem;color:#CFCFCF;margin-top:2px}
+</style>
+<script>
+(function () {
+  const el = document.getElementById("aviso-seg");
+  let visto = false; try { visto = sessionStorage.getItem("kiiro-aviso-seg") === "1"; sessionStorage.setItem("kiiro-aviso-seg", "1"); } catch {}
+  if (visto) { el.remove(); return; }
+  const espera = document.getElementById("abertura") ? 2400 : 700;
+  const fechar = () => { el.classList.remove("on"); setTimeout(() => el.remove(), 450); };
+  setTimeout(() => { el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on"))); setTimeout(fechar, 6000); }, espera);
+  el.addEventListener("click", fechar);
+})();
+</script>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="pin2" viewBox="102 8 32 42">
