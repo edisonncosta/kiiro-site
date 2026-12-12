@@ -59,9 +59,15 @@
   .topo.fixo .busca-onde{display:grid}
   /* mapa no topo, no estilo do 99 */
   .hero{position:relative;max-width:640px}
-  .mapa-home{height:210px;border-radius:24px;overflow:hidden;background:#E9EEF3;box-shadow:0 6px 22px rgba(90,70,0,.16);z-index:0}
+  .mapa-home{height:var(--mh,210px);transition:height .38s cubic-bezier(.2,.8,.2,1);border-radius:24px;overflow:hidden;background:#E9EEF3;box-shadow:0 6px 22px rgba(90,70,0,.16);z-index:0}
   .mapa-home .leaflet-control-attribution{font-size:8px;background:rgba(255,255,255,.7);margin-bottom:34px !important}
   .mapa-home .gm-style-cc,.mapa-home a[href^="https://maps.google.com/maps"]{transform:translateY(-34px)}
+  .hero.mapa-aberto{--mh:min(64vh,540px)}
+  body.mapa-aberto .balao{opacity:0 !important;pointer-events:none !important}
+  .mh-recolher{position:absolute;z-index:5;left:50%;top:calc(var(--mh,210px) - 92px);transform:translate(-50%,8px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:.35rem;
+    border:0;border-radius:999px;background:#fff;color:#1A1A1A;font:inherit;font-size:.82rem;font-weight:700;padding:.5rem .95rem;box-shadow:0 3px 12px rgba(0,0,0,.16);cursor:pointer;transition:opacity .25s,transform .25s,top .38s cubic-bezier(.2,.8,.2,1)}
+  .mh-recolher svg{width:16px;height:16px}
+  .hero.mapa-aberto .mh-recolher{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   .hero .onde{position:absolute;z-index:5;left:.7rem;top:.7rem;max-width:calc(100% - 4.5rem);background:#fff;border-radius:999px;padding:.35rem .8rem .35rem .55rem;box-shadow:0 3px 12px rgba(0,0,0,.14)}
   .hero .onde-txt small{font-size:.62rem}
   .hero .onde-txt b{font-size:.9rem}
@@ -973,6 +979,7 @@
         <span class="onde-txt"><small>Ver profissionais em</small><b id="onde-nome">Todo o Litoral Norte</b></span>
         <svg class="onde-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
+        <button class="mh-recolher" type="button" id="mh-recolher" aria-label="Diminuir o mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Diminuir mapa</button>
         <button class="mh-eu" type="button" id="mh-eu" aria-label="Mostrar onde estou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
       <div class="busca" role="search">
         <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -2350,6 +2357,8 @@ function adaptadorGoogle(box) {
       google.maps.event.addListenerOnce(map, "idle", () => { if (map.getZoom() > 12) map.setZoom(12); });
     },
     centralizar(ll, z) { map.panTo({ lat: ll[0], lng: ll[1] }); map.setZoom(z); },
+    aoTocarFundo(fn) { map.addListener("click", fn); },
+    ajustar() {},
   };
 }
 function adaptadorLeaflet(box) {
@@ -2366,6 +2375,8 @@ function adaptadorLeaflet(box) {
     },
     enquadrar(pts) { map.fitBounds(L.latLngBounds(pts).pad(.15), { paddingTopLeft: [24, 70], paddingBottomRight: [24, 60], maxZoom: 11 }); },
     centralizar(ll, z) { map.setView(ll, z, { animate: true }); },
+    aoTocarFundo(fn) { map.on("click", fn); },
+    ajustar() { map.invalidateSize({ pan: false }); },
   };
 }
 async function iniciarMapaHome() {
@@ -2378,6 +2389,17 @@ async function iniciarMapaHome() {
     try { await carregarLeaflet(); mh.mapa = adaptadorLeaflet(box); } catch { box.closest(".hero").classList.add("sem-mapa"); return; }
   }
   mh.pronto = true;
+  // tocar no mapa (fora dos pinos) abre ele pra baixo; "Diminuir mapa" volta
+  const hero = box.closest(".hero");
+  const tamanho = abrir => {
+    if (hero.classList.contains("mapa-aberto") === abrir) return;
+    if (abrir && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+    hero.classList.toggle("mapa-aberto", abrir);
+    document.body.classList.toggle("mapa-aberto", abrir);
+    let n = 0; const passo = () => { mh.mapa.ajustar(); if (++n < 24) requestAnimationFrame(passo); }; passo();
+  };
+  mh.mapa.aoTocarFundo(() => tamanho(true));
+  $("mh-recolher").addEventListener("click", () => tamanho(false));
   const o = lerOnde();
   if (o && typeof o.lat === "number") marcarEuHome(o.lat, o.lon, false);
   atualizarMapaHome();
