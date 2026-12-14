@@ -1,105 +1,6 @@
 {
-  "atualizado": "2026-12-10",
+  "atualizado": "2026-12-14",
   "eventos": [
-    {
-      "nome": "Bailes do Rodeio de Santo Antônio da Patrulha",
-      "cidade": "Santo Antônio da Patrulha",
-      "local": "Sindicato Rural, KM 47, Parada 172, Barro Vermelho",
-      "dia": "2026-12-10",
-      "ate": "2026-12-12",
-      "hora": "23h",
-      "marcas": [
-        "Música",
-        "Festa"
-      ],
-      "desc": "Três noites de baile gaúcho durante o rodeio, com João Luiz Corrêa, Tchê Chaleira, JJSV e outras bandas.",
-      "fonte": "https://www.sympla.com.br/evento/bailes-rodeio-santo-antonio-da-patrulha-2026/3651082",
-      "sid": "bailesdorodeiodesantoantoniodapatrulhasantoantoniodapatrulha20261210"
-    },
-    {
-      "nome": "2ª Corrida do Arroz – Corrida de Orientação",
-      "cidade": "Santo Antônio da Patrulha",
-      "local": "Santo Antônio da Patrulha",
-      "dia": "2026-12-12",
-      "hora": "16h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida de orientação com percursos de 2, 4 e 6 km.",
-      "fonte": "https://corridasderuars.com.br/evento/2a-corrida-do-arroz-corrida-de-orientacao/",
-      "sid": "2acorridadoarrozcorridadeorientacaosantoantoniodapatrulha20261212"
-    },
-    {
-      "nome": "2º Desafio Volta da Lagoa",
-      "cidade": "Torres",
-      "local": "",
-      "dia": "2026-12-12",
-      "hora": "16h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida de fim de tarde contornando a lagoa.",
-      "fonte": "https://corridasderuars.com.br/evento/2o-desafio-volta-da-lagoa/",
-      "fontes": [
-        "https://corridasderuars.com.br/eventos/"
-      ],
-      "sid": "2odesafiovoltadalagoatorres20261212"
-    },
-    {
-      "nome": "Rústica da 4ª Semana dos Corretores de Imóveis de Imbé",
-      "cidade": "Imbé",
-      "local": "",
-      "dia": "2026-12-13",
-      "hora": "7h30",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida rústica que faz parte da semana dos corretores de imóveis.",
-      "fonte": "https://corridasderuars.com.br/evento/rustica-da-4a-semana-dos-corretores-de-imoveis-de-imbe/",
-      "fontes": [
-        "https://corridasderuars.com.br/eventos/"
-      ],
-      "sid": "rusticada4asemanadoscorretoresdeimoveisdeimbeimbe20261213"
-    },
-    {
-      "nome": "Bons Ventos Run",
-      "cidade": "Osório",
-      "local": "Osório",
-      "dia": "2026-12-13",
-      "hora": "7h",
-      "marcas": [
-        "Esporte"
-      ],
-      "desc": "Corrida de rua em Osório na terra dos ventos.",
-      "fonte": "https://corridasderuars.com.br/evento/bons-ventos-run/",
-      "sid": "bonsventosrunosorio20261213"
-    },
-    {
-      "nome": "Ivangélica – Ela Tem o Tino",
-      "cidade": "Torres",
-      "local": "SAPT – Associação dos Amigos da Praia de Torres, Rua Kalil Sehbe, 05",
-      "dia": "2026-12-13",
-      "hora": "20h",
-      "marcas": [],
-      "desc": "Show de humor da Ivangélica sobre o dia a dia, com bastante interação com a plateia.",
-      "fonte": "https://www.sympla.com.br/evento/ivangelica-ela-tem-o-tino-em-torres-rs/3553915",
-      "sid": "ivangelicaelatemotinotorres20261213"
-    },
-    {
-      "nome": "Marcha pra Jesus com show de Gabriela Rocha",
-      "cidade": "Tramandaí",
-      "local": "Saída em frente à Prefeitura até o letreiro Eu Amo Tramandaí",
-      "dia": "2026-12-13",
-      "hora": "15h",
-      "marcas": [
-        "Música",
-        "Comunidade"
-      ],
-      "desc": "Caminhada evangélica pelo centro que termina com show gospel de Gabriela Rocha.",
-      "fonte": "https://tramandai.rs.gov.br/evento/290",
-      "imagem": "https://tramandai.rs.gov.br/conteudos_imagens/492c3044f67c502a190972cc.jpg",
-      "sid": "marchaprajesuscomshowdegabrielarochatramandai20261213"
-    },
     {
       "nome": "Aniversário de 169 anos de Osório com César Oliveira e Rogério Melo",
       "cidade": "Osório",
@@ -115,6 +16,25 @@
       "fonte": "https://jornalrotadomar.com.br/news/2026/12/02/municipio-de-osorio-vai-festejar-169-anos-de-emancipacao-com-atracoes-culturais-no-proximo-dia-16/",
       "imagem": "https://jornalrotadomar.com.br/news/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-14.35.36.jpeg",
       "sid": "aniversariode169anosdeosoriocomcesaroliveiraerogeriomeloosorio20261216"
+    },
+    {
+      "nome": "O Grande Natal na Catedral",
+      "cidade": "Osório",
+      "local": "Praça da Catedral (Praça Nossa Senhora da Conceição), Centro",
+      "dia": "2026-12-18",
+      "hora": "20h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Comunidade"
+      ],
+      "desc": "Tradicional espetáculo natalino ao ar livre com a chegada do Papai Noel no centro de Osório.",
+      "fonte": "https://www.correiodoimbe.com.br/noticia/tradicional-espetaculo-de-natal-de-osorio-na-praca-da-catedral-sera-no-proximo-dia-18",
+      "fontes": [
+        "https://jplitoral.com.br/tradicional-espetaculo-de-natal-de-osorio-na-praca-da-catedral-sera-no-proximo-dia-18/"
+      ],
+      "imagem": "https://www.correiodoimbe.com.br/uploads/images/2026/12/tradicional-espetaculo-de-natal-de-osorio-na-praca-da-catedral-sera-no-proximo-dia-18.jpg",
+      "sid": "ograndenatalnacatedralosorio20261218"
     },
     {
       "nome": "1ª Corrida pelo Autismo",
@@ -180,6 +100,26 @@
       "sid": "artbatnoprivilegexangrilaxangrila20261228"
     },
     {
+      "nome": "Show da Virada 2027 com Banda Mazah",
+      "cidade": "Arroio do Sal",
+      "local": "Praça do Mar (Av. Assis Brasil esquina Av. Beira-Mar)",
+      "dia": "2026-12-31",
+      "hora": "a partir das 21h",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Festa"
+      ],
+      "desc": "Virada gratuita com a Banda Mazah e vocalistas convidados do rock gaúcho, com abertura da Banda do Posto.",
+      "fonte": "https://www.correiodoimbe.com.br/noticia/banda-mazah-sera-a-atracao-do-show-da-virada-2027-em-arroio-do-sal",
+      "fontes": [
+        "https://afolhatorres.com.br/grandes-nomes-do-rock-gaucho-se-apresentarao-no-show-da-virada-2027-em-arroio-do-sal/",
+        "https://litoralnarede.com.br/vocalistas-de-bandas-gauchas-agitam-show-da-virada-2027-em-arroio-do-sal"
+      ],
+      "imagem": "https://www.correiodoimbe.com.br/uploads/images/2026/12/banda-mazah-sera-a-atracao-do-show-da-virada-2027-em-arroio-do-sal.jpg",
+      "sid": "showdavirada2027combandamazaharroiodosal20261231"
+    },
+    {
       "nome": "Réveillon de Capão da Canoa",
       "cidade": "Capão da Canoa",
       "local": "Largo do Baronda, Avenida Beira-Mar",
@@ -193,7 +133,9 @@
       "desc": "Virada gratuita ao ar livre com show da Turma do Pagode e fogos à meia-noite.",
       "fonte": "https://guiadecapao.com.br/eventos-em-capao-da-canoa/",
       "fontes": [
-        "https://guiadecapao.com.br/reveillon-em-capao-da-canoa/"
+        "https://guiadecapao.com.br/reveillon-em-capao-da-canoa/",
+        "https://www.studio.tv.br/2026/10/capao-da-canoa-anuncia-grande-atracao-nacional-para-o-reveillon-2027-saiba-quem-vai-comandar-a-festa/",
+        "https://litoralmania.com.br/capao-da-canoa-atracao-reveillon-2027/"
       ],
       "sid": "reveillondecapaodacanoacapaodacanoa20261231"
     },
@@ -214,6 +156,46 @@
       "sid": "desafiodasplataformas21kcidreiratramandaicidreira20261231"
     },
     {
+      "nome": "Festa da Virada em Atlântida Sul com Claus e Vanessa",
+      "cidade": "Osório",
+      "local": "Av. Beira-Mar, próximo à Av. Saquarema, Atlântida Sul",
+      "dia": "2026-12-31",
+      "hora": "a partir das 22h",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Festa"
+      ],
+      "desc": "Réveillon na orla de Atlântida Sul com DJ e show da dupla Claus e Vanessa na virada.",
+      "fonte": "https://www.correiodoimbe.com.br/noticia/festa-da-virada-em-atlantida-sul-vai-contar-com-show-de-claus-e-vanessa",
+      "fontes": [
+        "https://jplitoral.com.br/festa-da-virada-em-atlantida-sul-em-osorio-vai-contar-com-dj-e-show-de-claus-e-vanessa/"
+      ],
+      "imagem": "https://www.correiodoimbe.com.br/uploads/images/2026/12/festa-da-virada-em-atlantida-sul-vai-contar-com-show-de-claus-e-vanessa.jpg",
+      "sid": "festadaviradaematlantidasulcomclausevanessaosorio20261231"
+    },
+    {
+      "nome": "Réveillon 2027 de Torres com Paralamas do Sucesso",
+      "cidade": "Torres",
+      "local": "Beira-mar da Praia Grande",
+      "dia": "2026-12-31",
+      "hora": "",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Festa"
+      ],
+      "desc": "Virada gratuita na Praia Grande com show dos Paralamas do Sucesso.",
+      "fonte": "https://redelitoralrs.com/index.php/2026/09/23/torres-tera-show-dos-paralamas-do-sucesso-no-reveillon-2027/",
+      "fontes": [
+        "https://jornaldomar.com.br/os-paralamas-do-sucesso-serao-a-atracao-principal-do-reveillon-de-torres/",
+        "https://litoralnarede.com.br/prefeitura-de-torres-confirma-show-nacional-no-reveillon",
+        "https://torres-rs.com/eventos-em-torres/reveillon-em-torres-2026-2027-programacao-shows-e-dicas-para-a-virada/"
+      ],
+      "imagem": "https://redelitoralrs.com/wp-content/uploads/2026/09/Paralamas_Classicos_03_foto_Markos_Fortes-BAIXA-1485x990-1.webp",
+      "sid": "reveillon2027detorrescomparalamasdosucessotorres20261231"
+    },
+    {
       "nome": "Réveillon 2027 de Tramandaí",
       "cidade": "Tramandaí",
       "local": "Beira-Mar (Plataforma Marítima)",
@@ -223,7 +205,7 @@
         "Música",
         "Festa"
       ],
-      "desc": "Virada na beira-mar com show nacional e queima de fogos silenciosos a partir da plataforma.",
+      "desc": "Virada na beira-mar com show do Raça Negra e queima de fogos silenciosos a partir da plataforma.",
       "fonte": "https://tramandai.rs.gov.br/evento/285",
       "imagem": "https://tramandai.rs.gov.br/download/miniaturas/w1400_conteudos_imagens_5beff579b59de2c6bd8f2a7e.webp",
       "sid": "reveillon2027detramandaitramandai20261231"
@@ -379,6 +361,22 @@
       "desc": "Festa open bar com DJs do Esbórnia Music Stage e show do Samba Real ao amanhecer.",
       "fonte": "https://www.sympla.com.br/evento/nuy-esbornia-full-open-bar-16-janeiro-sabado/3577442",
       "sid": "nuyesborniafullopenbarxangrila20270116"
+    },
+    {
+      "nome": "5ª Rústica Colorada do Litoral",
+      "cidade": "Tramandaí",
+      "local": "",
+      "dia": "2027-01-17",
+      "hora": "6h",
+      "marcas": [
+        "Esporte"
+      ],
+      "desc": "Corrida rústica de verão organizada por torcedores colorados na orla de Tramandaí.",
+      "fonte": "https://corridasderuars.com.br/evento/5a-rustica-colorada-do-litoral/",
+      "fontes": [
+        "https://corridasderuars.com.br/eventos/"
+      ],
+      "sid": "5rusticacoloradadolitoraltramandai20270117"
     },
     {
       "nome": "Paleta Atlântida 2027",
