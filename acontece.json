@@ -1,22 +1,6 @@
 {
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-17",
   "eventos": [
-    {
-      "nome": "Aniversário de 169 anos de Osório com César Oliveira e Rogério Melo",
-      "cidade": "Osório",
-      "local": "Largo dos Estudantes Sônia Chemale, Centro",
-      "dia": "2026-12-16",
-      "hora": "20h",
-      "marcas": [
-        "Grátis",
-        "Música",
-        "Comunidade"
-      ],
-      "desc": "A cidade comemora a emancipação com declamação e show de música gaúcha no centro.",
-      "fonte": "https://jornalrotadomar.com.br/news/2026/12/02/municipio-de-osorio-vai-festejar-169-anos-de-emancipacao-com-atracoes-culturais-no-proximo-dia-16/",
-      "imagem": "https://jornalrotadomar.com.br/news/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-14.35.36.jpeg",
-      "sid": "aniversariode169anosdeosoriocomcesaroliveiraerogeriomeloosorio20261216"
-    },
     {
       "nome": "O Grande Natal na Catedral",
       "cidade": "Osório",
@@ -37,6 +21,38 @@
       "sid": "ograndenatalnacatedralosorio20261218"
     },
     {
+      "nome": "Papai Noel na Praça XV",
+      "cidade": "Torres",
+      "local": "Praça XV de Novembro, Centro",
+      "dia": "2026-12-18",
+      "ate": "2026-12-23",
+      "hora": "19h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças"
+      ],
+      "desc": "Encontros diários com o Papai Noel na praça central de Torres na reta final antes do Natal.",
+      "fonte": "https://torres.rs.gov.br/2026/12/15/aproximacao-com-a-comunidade-papai-noel-nos-bairros-leva-magia-natalina-e-shows-locais-a-pirataba-sao-braz-e-sao-jorge-neste-fim-de-semana/",
+      "sid": "papainoelnapracaxvtorres20261218"
+    },
+    {
+      "nome": "Papai Noel nos Bairros",
+      "cidade": "Torres",
+      "local": "Pirataba (dia 18), São Braz (dia 19) e São Jorge (dia 20)",
+      "dia": "2026-12-18",
+      "ate": "2026-12-20",
+      "hora": "19h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "O Papai Noel visita três bairros de Torres com shows de artistas locais em cada noite.",
+      "fonte": "https://torres.rs.gov.br/2026/12/15/aproximacao-com-a-comunidade-papai-noel-nos-bairros-leva-magia-natalina-e-shows-locais-a-pirataba-sao-braz-e-sao-jorge-neste-fim-de-semana/",
+      "sid": "papainoelnosbairrostorres20261218"
+    },
+    {
       "nome": "1ª Corrida pelo Autismo",
       "cidade": "Arroio do Sal",
       "local": "",
@@ -51,6 +67,58 @@
         "https://corridasderuars.com.br/eventos/"
       ],
       "sid": "1acorridapeloautismoarroiodosal20261219"
+    },
+    {
+      "nome": "Abertura do Natal Mar de Sonhos",
+      "cidade": "Cidreira",
+      "local": "Largo da Concha Acústica",
+      "dia": "2026-12-19",
+      "hora": "13h às 23h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "Tarde e noite de Natal com distribuição de brinquedos e lanches e show da Família Fagundes.",
+      "fonte": "https://cidreira.rs.gov.br/eventos/vem-ai-a-abertura-do-natal-mar-de-sonhos-redmac",
+      "fontes": [
+        "https://cidreira.rs.gov.br/eventos"
+      ],
+      "sid": "aberturadonatalmardesonhoscidreira20261219"
+    },
+    {
+      "nome": "Caravana Natalina em Imbé",
+      "cidade": "Imbé",
+      "local": "Ruas de Imbé (trajeto a divulgar)",
+      "dia": "2026-12-20",
+      "hora": "19h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Comunidade"
+      ],
+      "desc": "Desfile de veículos iluminados leva o clima de Natal pelas ruas de Imbé.",
+      "fonte": "https://www.correiodoimbe.com.br/noticia/imbe-recebera-a-caravana-natalina-neste-domingo",
+      "sid": "caravananatalinaemimbeimbe20261220"
+    },
+    {
+      "nome": "Natal dos Sonhos com Grupo Peraltas e Matheus Salazar",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Programação do Natal dos Sonhos, Centro",
+      "dia": "2026-12-20",
+      "hora": "17h às 22h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Música"
+      ],
+      "desc": "Noite natalina com Papai Noel, espetáculo do Grupo Peraltas e show de Matheus Salazar.",
+      "fonte": "https://www.instagram.com/p/DgQwZ5Dk2Yh/",
+      "fontes": [
+        "https://www.santoantoniodapatrulha.rs.gov.br/"
+      ],
+      "sid": "nataldossonhoscomgrupoperaltasematheussalazarsantoantoniodapatrulha20261220"
     },
     {
       "nome": "Um Sonho de Natal – Caravana da Ilusão",
@@ -68,6 +136,41 @@
       "fontes": [
         "https://www.correiodoimbe.com.br/noticia/espetaculo-um-sonho-de-natal-abrira-programacao-de-fim-de-ano-em-arroio-do-sal"
       ]
+    },
+    {
+      "nome": "Natal dos Sonhos com Clauber Coral e Orquestra",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Programação do Natal dos Sonhos, Centro",
+      "dia": "2026-12-23",
+      "hora": "19h",
+      "marcas": [
+        "Grátis",
+        "Pra crianças",
+        "Música"
+      ],
+      "desc": "Véspera de Natal com visita do Papai Noel e apresentação de coral e orquestra.",
+      "fonte": "https://www.instagram.com/p/DgQwZ5Dk2Yh/",
+      "fontes": [
+        "https://www.santoantoniodapatrulha.rs.gov.br/"
+      ],
+      "sid": "nataldossonhoscomclaubercoraleorquestrasantoantoniodapatrulha20261223"
+    },
+    {
+      "nome": "12º Festival de Ternos de Reis",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Salão Comunitário do Alto Ribeirão",
+      "dia": "2026-12-26",
+      "hora": "19h",
+      "marcas": [
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "Encontro de grupos de Terno de Reis que mantém viva a cantoria tradicional do ciclo natalino.",
+      "fonte": "https://www.instagram.com/p/DgQwZ5Dk2Yh/",
+      "fontes": [
+        "https://www.santoantoniodapatrulha.rs.gov.br/"
+      ],
+      "sid": "12ofestivaldeternosdereissantoantoniodapatrulha20261226"
     },
     {
       "nome": "Corrida e Caminhada da Virada Atlântida Sul",
@@ -98,6 +201,24 @@
       "desc": "A dupla ucraniana de música eletrônica ARTBAT se apresenta no Privilège na semana do Réveillon.",
       "fonte": "https://fest.love/events/artbat-xangri-la-2026-12-28",
       "sid": "artbatnoprivilegexangrilaxangrila20261228"
+    },
+    {
+      "nome": "Pré-Réveillon com Cássio Farias e Banda Declassic",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Programação do Natal dos Sonhos",
+      "dia": "2026-12-30",
+      "hora": "20h",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Festa"
+      ],
+      "desc": "Noite de shows para esquentar a virada do ano em Santo Antônio da Patrulha.",
+      "fonte": "https://www.instagram.com/p/DgQwZ5Dk2Yh/",
+      "fontes": [
+        "https://www.santoantoniodapatrulha.rs.gov.br/"
+      ],
+      "sid": "prereveilloncomcassiofariasebandadeclassicsantoantoniodapatrulha20261230"
     },
     {
       "nome": "Show da Virada 2027 com Banda Mazah",
@@ -196,6 +317,21 @@
       "sid": "reveillon2027detorrescomparalamasdosucessotorres20261231"
     },
     {
+      "nome": "Virada Garden 2027",
+      "cidade": "Torres",
+      "local": "Garden, Rua Egídio Michaelsen, Praia Grande",
+      "dia": "2026-12-31",
+      "hora": "23h às 6h",
+      "marcas": [
+        "Festa",
+        "Música"
+      ],
+      "desc": "Festa de Réveillon open bar com duas pistas perto da Praia dos Molhes.",
+      "fonte": "https://eventiza.com.br/evento/virada-garden-2027-open-bar-reveillon-torres-rs",
+      "imagem": "https://firebasestorage.googleapis.com/v0/b/eventiza-pro.appspot.com/o/events%2FidVcMrAgceMdWqOEeaa5%2Fthumb@1280_3f3743f8-9ee8-4b44-8d39-100357158f4f.jpeg?alt=media&token=a4916780-9a89-42c1-a4b4-ac05021aec2a",
+      "sid": "viradagarden2027torres20261231"
+    },
+    {
       "nome": "Réveillon 2027 de Tramandaí",
       "cidade": "Tramandaí",
       "local": "Beira-Mar (Plataforma Marítima)",
@@ -209,6 +345,24 @@
       "fonte": "https://tramandai.rs.gov.br/evento/285",
       "imagem": "https://tramandai.rs.gov.br/download/miniaturas/w1400_conteudos_imagens_5beff579b59de2c6bd8f2a7e.webp",
       "sid": "reveillon2027detramandaitramandai20261231"
+    },
+    {
+      "nome": "Baile da Gema no Deck 22",
+      "cidade": "Xangri-Lá",
+      "local": "Deck 22, Av. Central, 2080",
+      "dia": "2026-12-31",
+      "hora": "23h",
+      "marcas": [
+        "Festa",
+        "Música"
+      ],
+      "desc": "Festa de Réveillon no Deck 22 para atravessar a virada dançando em Xangri-Lá.",
+      "fonte": "https://www.ingresse.com/baile-da-gema-deck22",
+      "fontes": [
+        "https://www.eventoon.com.br/evento/baile-da-gema-deck-22-em-xangri-la-31-12-2026"
+      ],
+      "imagem": "https://kraken.ingresse.com/event/posters/104430/large/1785539038.811815.jpg",
+      "sid": "bailedagemanodeck22xangrila20261231"
     },
     {
       "nome": "NUY Réveillon 2027",
@@ -283,6 +437,24 @@
         "https://corridasderuars.com.br/eventos/"
       ],
       "sid": "11acorridaaberturadetemporadatramandaitramandai20270103"
+    },
+    {
+      "nome": "Encerramento do Natal dos Sonhos: Noite de Santos Reis",
+      "cidade": "Santo Antônio da Patrulha",
+      "local": "Programação do Natal dos Sonhos",
+      "dia": "2027-01-06",
+      "hora": "20h",
+      "marcas": [
+        "Grátis",
+        "Música",
+        "Comunidade"
+      ],
+      "desc": "Espetáculo Recortes de Moenda fecha o ciclo natalino da cidade no Dia de Reis.",
+      "fonte": "https://www.instagram.com/p/DgQwZ5Dk2Yh/",
+      "fontes": [
+        "https://www.santoantoniodapatrulha.rs.gov.br/"
+      ],
+      "sid": "encerramentodonataldossonhosnoitedesantosreissantoantoniodapatrulha20270106"
     },
     {
       "nome": "6º Borússia Trail",
@@ -404,6 +576,22 @@
       "desc": "Corrida rústica de verão em Tramandaí.",
       "fonte": "https://corridasderuars.com.br/evento/8a-rustica-tricolor/",
       "sid": "8arusticatricolortramandai20270124"
+    },
+    {
+      "nome": "4ª Feira da Agricultura Familiar de Capão da Canoa",
+      "cidade": "Capão da Canoa",
+      "local": "Largo do Baronda",
+      "dia": "2027-01-27",
+      "ate": "2027-02-01",
+      "hora": "",
+      "marcas": [
+        "Feira",
+        "Comida",
+        "Grátis"
+      ],
+      "desc": "Feira com produtos de agricultores familiares, agroindústrias e artesanato da região no Largo do Baronda.",
+      "fonte": "https://sul21.com.br/noticias/geral/2026/12/feira-da-agricultura-familiar-de-capao-da-canoa-registra-recorde-de-inscricoes-para-a-quarta-edicao/",
+      "sid": "4afeiradaagriculturafamiliardecapaodacanoacapaodacanoa20270127"
     },
     {
       "nome": "Planeta Atlântida 2027",
